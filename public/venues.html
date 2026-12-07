@@ -563,6 +563,8 @@
   .story-fig figcaption{color:var(--muted-dim);font-size:0.85rem;line-height:1.5;margin-top:12px;}
   @media (max-width:900px){.story{padding:60px 0 24px;}.story-grid{grid-template-columns:1fr;gap:32px;}.story-fig{max-width:420px;}}
   .vsl{position:relative;aspect-ratio:16/9;max-width:860px;margin:0 auto 56px;border:1px dashed var(--cyan-dim);border-radius:16px;background:var(--bg-panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);}
+  .vsl--video{border:1px solid var(--line);overflow:hidden;background:#000;display:block;}
+  .vsl--video video{display:block;width:100%;height:100%;object-fit:contain;border-radius:15px;background:#000;}
   .vsl-play{width:76px;height:76px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(34,230,239,.25);}
   .vsl-play::before{content:'';margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--cyan);}
   .vsl-label{font-family:'JetBrains Mono',monospace;letter-spacing:.18em;font-size:.9rem;color:var(--cyan);}
@@ -678,7 +680,7 @@
   <div class="glow glow-violet g1"></div>
   <div class="glow glow-cyan g2"></div>
   <div class="wrap">
-    <div class="vsl" role="img" aria-label="VSL"><div class="vsl-play"></div><div class="vsl-label">VSL</div></div>
+    <div class="vsl vsl--video"><video controls playsinline preload="metadata" poster="/video/vsl-poster.jpg"><source src="/video/vsl-test.mp4" type="video/mp4"></video></div>
     <div class="hero-grid hero-grid--sym">
       <div class="hero-copy">
         <div class="eyebrow mono" id="heroEyebrow">Cvent marketing packages for venues</div>
