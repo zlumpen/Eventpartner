@@ -565,6 +565,13 @@
   .vsl{position:relative;aspect-ratio:16/9;max-width:860px;margin:0 auto 56px;border:1px dashed var(--cyan-dim);border-radius:16px;background:var(--bg-panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);}
   .vsl--video{border:1px solid var(--line);overflow:hidden;background:#000;display:block;}
   .vsl--video video{display:block;width:100%;height:100%;object-fit:contain;border-radius:15px;background:#000;}
+  .vsl-sound{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;background:var(--cyan);color:#05060A;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.05rem;box-shadow:0 0 36px rgba(34,230,239,.45);animation:vslPulse 2.2s ease-in-out infinite;}
+  .vsl-sound-ic{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #05060A;}
+  .vsl-sound.is-hidden{display:none;}
+  .vsl-sound{white-space:nowrap;}
+  @media (max-width:860px){.vsl-sound{bottom:10px;padding:9px 16px;font-size:.85rem;gap:8px;}.vsl-sound-ic{border-width:6px 0 6px 10px;}}
+  @keyframes vslPulse{0%,100%{transform:translateX(-50%) scale(1);}50%{transform:translateX(-50%) scale(1.05);}}
+  @media (prefers-reduced-motion:reduce){.vsl-sound{animation:none;}}
   .vsl-play{width:76px;height:76px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(34,230,239,.25);}
   .vsl-play::before{content:'';margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--cyan);}
   .vsl-label{font-family:'JetBrains Mono',monospace;letter-spacing:.18em;font-size:.9rem;color:var(--cyan);}
@@ -680,7 +687,7 @@
   <div class="glow glow-violet g1"></div>
   <div class="glow glow-cyan g2"></div>
   <div class="wrap">
-    <div class="vsl vsl--video"><video controls playsinline preload="metadata" poster="/video/vsl-poster.jpg"><source src="/video/vsl-test.mp4" type="video/mp4"></video></div>
+    <div class="vsl vsl--video" id="vsl"><video id="vslVideo" autoplay muted loop playsinline preload="auto" poster="/video/vsl-poster.jpg"><source src="/video/vsl-test.mp4" type="video/mp4"></video><button type="button" class="vsl-sound" id="vslSound"><span class="vsl-sound-ic" aria-hidden="true"></span><span data-k="vslSound">Tap for sound</span></button></div>
     <div class="hero-grid hero-grid--sym">
       <div class="hero-copy">
         <div class="eyebrow mono" id="heroEyebrow">Cvent marketing packages for venues</div>
@@ -1330,6 +1337,7 @@
   "vsNone": "Finns inte",
   "vsYes": "I paketen",
   "vsNote": "Köper ni en Cvent-produkt av oss betalar ni exakt samma pris som hos Cvent. Garantierna och våra tjänster ingår i paketen.",
+  "vslSound": "Tryck för ljud",
   "slEye": "VÄRLDSLEDAREN",
   "slTitle": "Världens största plattform för möten och event. <em>Nu växer den hemma i Norden.</em>",
   "slBig": "470 000+",
@@ -1405,6 +1413,7 @@
   "vsNone": "Finnes ikke",
   "vsYes": "I pakkene",
   "vsNote": "Kjøper dere et Cvent-produkt av oss, betaler dere nøyaktig samme pris som hos Cvent. Garantiene og tjenestene våre er inkludert i pakkene.",
+  "vslSound": "Trykk for lyd",
   "slEye": "VERDENSLEDEREN",
   "slTitle": "Verdens største plattform for møter og arrangementer. <em>Nå vokser den hjemme i Norden.</em>",
   "slBig": "470 000+",
@@ -1480,6 +1489,7 @@
   "vsNone": "Findes ikke",
   "vsYes": "I pakkerne",
   "vsNote": "Køber I et Cvent-produkt af os, betaler I præcis den samme pris som hos Cvent. Garantierne og vores ydelser er inkluderet i pakkerne.",
+  "vslSound": "Tryk for lyd",
   "slEye": "VERDENSLEDEREN",
   "slTitle": "Verdens største platform for møder og events. <em>Nu vokser den hjemme i Norden.</em>",
   "slBig": "470.000+",
@@ -1738,6 +1748,18 @@
     });
     document.addEventListener('keydown',function(e){ if(e.key==='Escape'&&!ov.hidden) close(); });
   })();
+</script>
+<script>
+(function(){
+  var v=document.getElementById('vslVideo'),b=document.getElementById('vslSound');
+  if(!v||!b)return;
+  var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+  b.addEventListener('click',function(){
+    v.pause();v.currentTime=0;v.loop=false;v.muted=false;v.volume=1;v.controls=true;
+    b.classList.add('is-hidden');
+    var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;v.play();b.classList.remove('is-hidden');});
+  });
+})();
 </script>
 </body>
 </html>
