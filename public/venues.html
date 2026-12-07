@@ -562,18 +562,12 @@
   .story-fig img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);}
   .story-fig figcaption{color:var(--muted-dim);font-size:0.85rem;line-height:1.5;margin-top:12px;}
   @media (max-width:900px){.story{padding:60px 0 24px;}.story-grid{grid-template-columns:1fr;gap:32px;}.story-fig{max-width:420px;}}
-  .who{margin:72px 0 0;background:var(--bg-panel);border:1px solid var(--line);border-radius:16px;padding:60px 44px;text-align:center;}
-  .who-big{margin-top:10px;}
-  .who-sub{color:var(--muted);font-size:1.5rem;margin:10px auto 0;max-width:840px;}
-  .who-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin:30px auto 0;max-width:1120px;text-align:left;}
-  .who-grid div{border-top:2px solid var(--cyan-dim);padding-top:14px;display:flex;flex-direction:column;}
-  .who-grid b{display:block;font-family:'Quicksand',sans-serif;font-size:2.5rem;font-weight:600;white-space:nowrap;}
-  .who-grid span{display:block;color:var(--muted);font-size:1.25rem;line-height:1.35;margin-top:6px;flex:1;}
-  .who-grid u{display:block;height:9px;border-radius:5px;background:var(--cyan);margin-top:18px;text-decoration:none;flex:none;}
-    .who-foot{color:var(--muted-dim);font-size:1.1rem;margin-top:30px;}
-  @media (max-width:860px){.who{padding:32px 22px;}.who-sub{font-size:1.1rem;}.who-grid b{font-size:1.7rem;}.who-grid span{font-size:0.9rem;}.who-foot{font-size:0.85rem;}.who-grid u{height:6px;}.who-grid{grid-template-columns:repeat(2,1fr);gap:22px 16px;}.who-grid div:last-child:nth-child(odd){grid-column:1/-1;}}
+  .vsl{position:relative;aspect-ratio:16/9;max-width:860px;margin:0 auto 56px;border:1px dashed var(--cyan-dim);border-radius:16px;background:var(--bg-panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);}
+  .vsl-play{width:76px;height:76px;border-radius:50%;border:2px solid var(--cyan);display:flex;align-items:center;justify-content:center;box-shadow:0 0 36px rgba(34,230,239,.25);}
+  .vsl-play::before{content:'';margin-left:6px;border-style:solid;border-width:14px 0 14px 22px;border-color:transparent transparent transparent var(--cyan);}
+  .vsl-label{font-family:'JetBrains Mono',monospace;letter-spacing:.18em;font-size:.9rem;color:var(--cyan);}
+  @media (max-width:860px){.vsl{margin-bottom:36px;}.vsl-play{width:58px;height:58px;}}
   .hero-slide{margin:72px 0 0;}
-  .hero-slide.sl + .who{margin-top:20px;}
   .hero-slide img{display:block;width:100%;height:auto;border-radius:16px;border:1px solid var(--line);}
   section.capture{background:var(--bg-panel);border-top:1px solid var(--line);}
   section.capture .capture-shell{background:var(--bg);}
@@ -684,6 +678,7 @@
   <div class="glow glow-violet g1"></div>
   <div class="glow glow-cyan g2"></div>
   <div class="wrap">
+    <div class="vsl" role="img" aria-label="VSL"><div class="vsl-play"></div><div class="vsl-label">VSL</div></div>
     <div class="hero-grid hero-grid--sym">
       <div class="hero-copy">
         <div class="eyebrow mono" id="heroEyebrow">Cvent marketing packages for venues</div>
@@ -710,19 +705,6 @@
       </div>
       <figcaption class="sl-src" data-k="slSrc">Source: Cvent · All amounts in SEK</figcaption>
     </figure>
-    <section class="who" aria-labelledby="whoBig">
-      <h2 class="sl-title" data-k="slCardEye">Who books, and when</h2>
-      <div class="who-big sl-big" id="whoBig" data-k="slGovV">0.2%</div>
-      <p class="who-sub" data-k="slGov">Requests from government agencies</p>
-      <div class="who-grid">
-        <div><b data-k="slSeV">75.2%</b><span data-k="slSe">Requests from companies</span><u style="width:75.2%"></u></div>
-        <div class="who-hl"><b data-k="slCardBig">47.3%</b><span data-k="slCardSub">of event requests are booked more than 6 months ahead</span><u style="width:47.3%"></u></div>
-        <div><b data-k="slDkV">22%</b><span data-k="slDk">Booked 1+ year ahead</span><u style="width:22%"></u></div>
-        <div><b data-k="slNoV">50%+</b><span data-k="slNo">Bookings for 200 rooms or fewer</span><u style="width:50%"></u></div>
-        <div><b data-k="slFiV">4.8%</b><span data-k="slFi">Booked within 30 days</span><u style="width:4.8%"></u></div>
-      </div>
-      <p class="who-foot" data-k="slFoot">Share of all RFPs</p>
-    </section>
   </div>
 </header>
 
@@ -1359,7 +1341,7 @@
   "slF4t": "kronor (SEK) i global bokningsvolym via Cvent",
   "slF5": "2+ mdr",
   "slF5t": "kronor (SEK) i bokningsvolym i Norden",
-  "slCardEye": "Vem bokar, och när",
+  "slCardEye": "VEM BOKAR, OCH NÄR",
   "slCardBig": "47,3 %",
   "slCardSub": "av förfrågningarna bokas mer än 6 månader i förväg",
   "slSe": "Förfrågningar från företag",
@@ -1434,7 +1416,7 @@
   "slF4t": "kroner (SEK) i global bookingvolum via Cvent",
   "slF5": "2+ mrd",
   "slF5t": "kroner (SEK) i bookingvolum i Norden",
-  "slCardEye": "Hvem booker, og når",
+  "slCardEye": "HVEM BOOKER, OG NÅR",
   "slCardBig": "47,3 %",
   "slCardSub": "av forespørslene bookes mer enn 6 måneder i forveien",
   "slSe": "Forespørsler fra bedrifter",
@@ -1509,7 +1491,7 @@
   "slF4t": "kroner (SEK) i global bookingvolumen via Cvent",
   "slF5": "2+ mia.",
   "slF5t": "kroner (SEK) i bookingvolumen i Norden",
-  "slCardEye": "Hvem booker, og hvornår",
+  "slCardEye": "HVEM BOOKER, OG HVORNÅR",
   "slCardBig": "47,3 %",
   "slCardSub": "af forespørgslerne bookes mere end 6 måneder i forvejen",
   "slSe": "Forespørgsler fra virksomheder",
