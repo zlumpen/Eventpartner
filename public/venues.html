@@ -568,6 +568,7 @@
   .vsl{position:relative;aspect-ratio:16/9;max-width:860px;margin:0 auto 56px;border:1px dashed var(--cyan-dim);border-radius:16px;background:var(--bg-panel);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;color:var(--muted);}
   .vsl--video{border:1px solid var(--line);overflow:hidden;background:#000;display:block;}
   .vsl--video video{display:block;width:100%;height:100%;object-fit:contain;border-radius:15px;background:#000;}
+  .vsl--video video::cue{background:rgba(5,6,10,.82);color:#fff;font-family:'Quicksand',sans-serif;font-weight:600;line-height:1.3;}
   .vsl-sound{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;background:var(--cyan);color:#05060A;font-family:'Quicksand',sans-serif;font-weight:700;font-size:1.05rem;box-shadow:0 0 36px rgba(34,230,239,.45);animation:vslPulse 2.2s ease-in-out infinite;}
   .vsl-sound-ic{width:0;height:0;border-style:solid;border-width:8px 0 8px 13px;border-color:transparent transparent transparent #05060A;}
   .vsl-sound.is-hidden{display:none;}
@@ -690,7 +691,7 @@
   <div class="glow glow-violet g1"></div>
   <div class="glow glow-cyan g2"></div>
   <div class="wrap">
-    <div class="vsl vsl--video" id="vsl"><video id="vslVideo" muted loop playsinline preload="auto" poster="/video/vsl-thumbnail.jpg"></video><button type="button" class="vsl-sound" id="vslSound"><span class="vsl-sound-ic" aria-hidden="true"></span><span data-k="vslSound">Tap for sound</span></button></div>
+    <div class="vsl vsl--video" id="vsl"><video id="vslVideo" muted loop playsinline preload="auto" poster="/video/vsl-thumbnail.jpg"><track kind="subtitles" src="/video/subs/sv.vtt" srclang="sv" label="Svenska"><track kind="subtitles" src="/video/subs/nb.vtt" srclang="nb" label="Norsk bokmål"><track kind="subtitles" src="/video/subs/da.vtt" srclang="da" label="Dansk"><track kind="subtitles" src="/video/subs/en.vtt" srclang="en" label="English"></video><button type="button" class="vsl-sound" id="vslSound"><span class="vsl-sound-ic" aria-hidden="true"></span><span data-k="vslSound">Tap for sound</span></button></div>
     <div class="hero-grid hero-grid--sym">
       <div class="hero-copy">
         <div class="eyebrow mono" id="heroEyebrow">Cvent marketing packages for venues</div>
@@ -1758,7 +1759,15 @@
   if(!v||!b)return;
   v.src=(window.matchMedia&&window.matchMedia('(min-width:861px)').matches)?'/video/vsl-v2.mp4':'/video/vsl-v2-m.mp4';
   v.muted=true;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+  // Undertexter: NO/DA/EN visas när ljudet är på (svenska finns inbränd i videon).
+  var soundOn=false,TRK={no:'nb',da:'da',en:'en'};
+  function setSubs(){
+    var want=soundOn?TRK[document.documentElement.lang]:null;
+    for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=(want&&t.language===want)?'showing':'disabled';}
+  }
+  new MutationObserver(setSubs).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});setSubs();
   b.addEventListener('click',function(){
+    soundOn=true;setSubs();
     v.pause();v.currentTime=0;v.loop=false;v.muted=false;v.volume=1;v.controls=true;
     b.classList.add('is-hidden');
     var q=v.play();if(q&&q.catch)q.catch(function(){v.muted=true;v.play();b.classList.remove('is-hidden');});
