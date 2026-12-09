@@ -1757,15 +1757,28 @@
 (function(){
   var v=document.getElementById('vslVideo'),b=document.getElementById('vslSound');
   if(!v||!b)return;
-  v.src=(window.matchMedia&&window.matchMedia('(min-width:861px)').matches)?'/video/vsl-v2.mp4':'/video/vsl-v2-m.mp4';
-  v.muted=true;var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
-  // Undertexter: NO/DA/EN visas när ljudet är på (svenska finns inbränd i videon).
-  var soundOn=false,TRK={no:'nb',da:'da',en:'en'};
+  // En video per språk. no = norsk (norska undertexter inbrända). sv/da/en tills vidare svenska.
+  var VID={sv:'vsl-v2',no:'vsl-no'};
+  var desktop=window.matchMedia&&window.matchMedia('(min-width:861px)').matches;
+  var cur='';
+  function pick(){
+    var l=document.documentElement.lang,k=VID[l]||VID.sv;
+    if(k===cur)return;
+    var first=!cur;cur=k;
+    v.src='/video/'+k+(desktop?'':'-m')+'.mp4';
+    v.muted=true;v.loop=true;v.controls=false;soundOn=false;
+    b.classList.remove('is-hidden');
+    var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
+    setSubs();
+  }
+  // Undertexter: DA/EN visas när ljudet är på (svenska och norska är inbrända i sina videor).
+  var soundOn=false,TRK={da:'da',en:'en'};
   function setSubs(){
     var want=soundOn?TRK[document.documentElement.lang]:null;
     for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=(want&&t.language===want)?'showing':'disabled';}
   }
-  new MutationObserver(setSubs).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});setSubs();
+  new MutationObserver(function(){pick();setSubs();}).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+  pick();setSubs();
   b.addEventListener('click',function(){
     soundOn=true;setSubs();
     v.pause();v.currentTime=0;v.loop=false;v.muted=false;v.volume=1;v.controls=true;
