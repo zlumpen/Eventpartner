@@ -546,8 +546,8 @@ export function RequestFormSection({ cms }: { cms?: {
             </h3>
             <p className="text-[13px] md:text-[14px] text-[var(--text-muted)] mt-0.5 leading-relaxed max-w-xl">
               {sv
-                ? 'Nå eventplanerare över hela världen med våra Cvent och marknadsföringspaket för hotell och konferensanläggningar.'
-                : 'Reach event planners worldwide with our Cvent marketing packages for hotels and conference venues.'}
+                ? 'Nå eventplanerare över hela världen med våra Cvent™- och marknadsföringspaket för hotell och konferensanläggningar.'
+                : 'Reach event planners worldwide with our Cvent™ marketing packages for hotels and conference venues.'}
             </p>
           </div>
           <a
