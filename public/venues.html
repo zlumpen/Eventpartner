@@ -1747,8 +1747,8 @@
 (function(){
   var v=document.getElementById('vslVideo'),b=document.getElementById('vslSound');
   if(!v||!b)return;
-  // En video per språk. no = norsk (norska undertexter inbrända). sv/da/en tills vidare svenska.
-  var VID={sv:'vsl-v2',no:'vsl-no'};
+  // En video per språk. no och da har egna videor (undertexter inbrända). sv/en använder den svenska.
+  var VID={sv:'vsl-v2',no:'vsl-no',da:'vsl-da'};
   var desktop=window.matchMedia&&window.matchMedia('(min-width:861px)').matches;
   var cur='';
   function pick(){
@@ -1761,8 +1761,8 @@
     var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
     setSubs();
   }
-  // Undertexter: DA/EN visas när ljudet är på (svenska och norska är inbrända i sina videor).
-  var soundOn=false,TRK={da:'da',en:'en'};
+  // Undertexter: EN visas när ljudet är på (svenska, norska och danska är inbrända i sina videor).
+  var soundOn=false,TRK={en:'en'};
   function setSubs(){
     var want=soundOn?TRK[document.documentElement.lang]:null;
     for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=(want&&t.language===want)?'showing':'disabled';}
