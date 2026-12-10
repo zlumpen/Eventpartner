@@ -1755,6 +1755,7 @@
     var l=document.documentElement.lang,k=VID[l]||VID.sv;
     if(k===cur)return;
     var first=!cur;cur=k;
+    v.poster=l==='no'?'/video/vsl-thumbnail-no.jpg':'/video/vsl-thumbnail.jpg';
     v.src='/video/'+k+(desktop?'':'-m')+'.mp4';
     v.muted=true;v.loop=true;v.controls=false;soundOn=false;
     b.classList.remove('is-hidden');
