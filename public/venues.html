@@ -1747,23 +1747,23 @@
 (function(){
   var v=document.getElementById('vslVideo'),b=document.getElementById('vslSound');
   if(!v||!b)return;
-  // En video per språk. no och da har egna videor (undertexter inbrända). sv/en använder den svenska.
-  var VID={sv:'vsl-v2',no:'vsl-no',da:'vsl-da'};
+  // En video per språk, undertexterna är inbrända i alla fyra videor.
+  var VID={sv:'vsl-v2',no:'vsl-no',da:'vsl-da',en:'vsl-en'};
   var desktop=window.matchMedia&&window.matchMedia('(min-width:861px)').matches;
   var cur='';
   function pick(){
     var l=document.documentElement.lang,k=VID[l]||VID.sv;
     if(k===cur)return;
     var first=!cur;cur=k;
-    v.poster='/video/vsl-thumbnail'+(l==='no'||l==='da'?'-'+l:'')+'.jpg';
+    v.poster='/video/vsl-thumbnail'+(VID[l]&&l!=='sv'?'-'+l:'')+'.jpg';
     v.src='/video/'+k+(desktop?'':'-m')+'.mp4';
     v.muted=true;v.loop=true;v.controls=false;soundOn=false;
     b.classList.remove('is-hidden');
     var p=v.play&&v.play();if(p&&p.catch)p.catch(function(){});
     setSubs();
   }
-  // Undertexter: EN visas när ljudet är på (svenska, norska och danska är inbrända i sina videor).
-  var soundOn=false,TRK={en:'en'};
+  // Inga extra undertexter behövs: alla fyra videor har inbrända undertexter.
+  var soundOn=false,TRK={};
   function setSubs(){
     var want=soundOn?TRK[document.documentElement.lang]:null;
     for(var i=0;i<v.textTracks.length;i++){var t=v.textTracks[i];t.mode=(want&&t.language===want)?'showing':'disabled';}
