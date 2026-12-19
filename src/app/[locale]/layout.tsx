@@ -13,6 +13,7 @@ import { SidebarNav } from "@/components/layout/SidebarNav";
 import { ShopProvider } from "@/components/shop/ShopProvider";
 import { Analytics } from "@vercel/analytics/react";
 import { BookingModal } from "@/components/booking/BookingModal";
+import { JsonLd, organizationJsonLd, websiteJsonLd } from "@/lib/jsonld";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-display",
@@ -105,6 +106,7 @@ export default async function LocaleLayout({
       <body
         className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} ${playfair.variable} font-sans antialiased overflow-x-hidden`}
       >
+        <JsonLd data={[organizationJsonLd(locale), websiteJsonLd(locale)]} />
         <NextIntlClientProvider messages={messages}>
           <ThemeProvider>
             <ShopProvider>
