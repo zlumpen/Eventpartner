@@ -7,6 +7,7 @@ import { sanityFetch } from "@/../sanity/lib/live";
 import { FAQ_PAGE_QUERY, HOMEPAGE_QUERY } from "@/../sanity/lib/queries";
 import { localize, type Locale } from "@/../sanity/lib/locale";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd, faqJsonLd } from "@/lib/jsonld";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
@@ -24,8 +25,13 @@ export default async function FaqPage({ params }: { params: Promise<{ locale: st
   const t = (field: { en?: string; sv?: string } | undefined | null) =>
     localize(field, locale as Locale);
 
+  const faqSchema = faqJsonLd(
+    (data?.faqs ?? []).map((faq: any) => ({ question: t(faq.question), answer: t(faq.answer) })),
+  );
+
   return (
     <div id="page-root" style={{ backgroundColor: "#F4F4F4" }}>
+      {faqSchema.mainEntity.length > 0 && <JsonLd data={faqSchema} />}
       <Navbar cms={homeData ? {
         links: homeData.navLinks?.map((l: any) => ({
           label: t(l.label),
