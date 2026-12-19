@@ -66,7 +66,7 @@ const COPY = {
   },
 } as const;
 
-export function CountryPageClient({ country, guide }: { country: Country; guide?: ReactNode }) {
+export function CountryPageClient({ country, guide, heading }: { country: Country; guide?: ReactNode; heading?: string }) {
   const locale = useLocale();
   const sv = locale === "sv";
   const t = COPY[sv ? "sv" : "en"];
@@ -179,8 +179,8 @@ export function CountryPageClient({ country, guide }: { country: Country; guide?
               </div>
               <div>
                 <p className="section-label mb-1">{venueCount} {t.venues}</p>
-                <h1 className="font-display text-4xl md:text-5xl lg:text-6xl font-medium tracking-tight text-[var(--text-primary)] leading-[0.95]">
-                  {name}
+                <h1 className={`font-display font-medium tracking-tight text-[var(--text-primary)] ${heading ? "text-3xl md:text-4xl lg:text-5xl leading-[1.05]" : "text-4xl md:text-5xl lg:text-6xl leading-[0.95]"}`}>
+                  {heading ?? name}
                 </h1>
               </div>
             </motion.div>

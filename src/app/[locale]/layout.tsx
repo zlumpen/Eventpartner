@@ -43,11 +43,11 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params;
   const sv = locale === "sv";
   const title = sv
-    ? "EventPartner — Allt ditt event behöver. En partner."
-    : "EventPartner — Everything Your Event Needs. One Partner.";
+    ? "Konferenslokal och eventlokal: kostnadsfria förslag | EventPartner"
+    : "Conference and Event Venues: Free Curated Proposals | EventPartner";
   const description = sv
-    ? "Er kompletta partner för företagsevent i 175 länder. Närmare 340 000 venues, en plattform — lokaler, leverantörer och förhandling, hanterat från start till mål."
-    : "Your complete partner for corporate events across 175 countries. Nearly 340,000 venues, one platform — sourcing, suppliers and negotiation handled end to end.";
+    ? "Hitta konferenslokal eller eventlokal i Sverige, Norden och 175 länder. Beskriv ert event och få minst 3 handplockade förslag, kostnadsfritt."
+    : "Find conference and event venues in the Nordics and 175 countries. Describe your event and get at least 3 curated proposals, free of charge.";
   return {
     metadataBase: new URL("https://eventpartner.io"),
     title: { default: title, template: "%s — EventPartner" },
