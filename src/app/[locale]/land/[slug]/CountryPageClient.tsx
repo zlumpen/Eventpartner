@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { Send, CheckCircle, ArrowRight, Building2, ArrowLeft } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
@@ -66,7 +66,7 @@ const COPY = {
   },
 } as const;
 
-export function CountryPageClient({ country }: { country: Country }) {
+export function CountryPageClient({ country, guide }: { country: Country; guide?: ReactNode }) {
   const locale = useLocale();
   const sv = locale === "sv";
   const t = COPY[sv ? "sv" : "en"];
@@ -305,6 +305,9 @@ export function CountryPageClient({ country }: { country: Country }) {
 
         {/* Top Venues Grid — uses actual country data */}
         <TopVenuesGrid venues={country.topVenues} countryName={name} countrySlug={country.slug} />
+
+        {/* Extended SEO guide (only for countries with guide content) */}
+        {guide}
 
         {/* Bottom CTA */}
         <section className="w-full px-6 md:px-10 pb-20 md:pb-28">
