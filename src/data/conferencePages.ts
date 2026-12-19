@@ -81,7 +81,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       en: "Airport hotels, castles and congress centres within reach of Arlanda.",
     },
     sv: {
-      seoTitle: "Konferens nära Arlanda: anläggningar att jämföra | EventPartner",
+      seoTitle: "Konferens nära Arlanda: anläggningar att jämföra",
       seoDescription:
         "Jämför konferensanläggningar vid och nära Arlanda, från flygplatshotell till slott och kongresscenter. Få minst 3 handplockade förslag, kostnadsfritt.",
       h1: "Konferensanläggning nära Arlanda",
@@ -125,7 +125,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       ...CTA_SV,
     },
     en: {
-      seoTitle: "Conference venues near Arlanda Airport: compare options | EventPartner",
+      seoTitle: "Conference venues near Arlanda Airport: compare options",
       seoDescription:
         "Compare conference venues at and near Stockholm Arlanda, from airport hotels to castles and congress centres. Get at least 3 curated proposals, free of charge.",
       h1: "Conference venues near Arlanda Airport",
@@ -177,7 +177,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       en: "Conferences by the water, from spa hotels to meetings on board a boat.",
     },
     sv: {
-      seoTitle: "Konferens i Stockholms skärgård: anläggningar att jämföra | EventPartner",
+      seoTitle: "Konferens i Stockholms skärgård: anläggningar att jämföra",
       seoDescription:
         "Jämför konferens i Stockholms skärgård: spahotell, historiska anläggningar och möte ombord på båt. Få minst 3 handplockade förslag, kostnadsfritt.",
       h1: "Konferens i Stockholms skärgård",
@@ -218,7 +218,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       ...CTA_SV,
     },
     en: {
-      seoTitle: "Conference in the Stockholm archipelago: compare venues | EventPartner",
+      seoTitle: "Conference in the Stockholm archipelago: compare venues",
       seoDescription:
         "Compare conferences in the Stockholm archipelago: spa hotels, historic venues and meetings on board a boat. Get at least 3 curated proposals, free of charge.",
       h1: "Conference in the Stockholm archipelago",
@@ -267,7 +267,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       en: "Castles and manor houses with accommodation, 15 minutes to an hour from the city.",
     },
     sv: {
-      seoTitle: "Konferens på slott norr om Stockholm: jämför | EventPartner",
+      seoTitle: "Konferens på slott norr om Stockholm: jämför",
       seoDescription:
         "Jämför slott och herrgårdar för konferens norr om Stockholm, med avstånd, kapacitet och övernattning. Få minst 3 handplockade förslag, kostnadsfritt.",
       h1: "Konferens på slott norr om Stockholm",
@@ -310,7 +310,7 @@ export const CONFERENCE_PAGES: ConferencePage[] = [
       ...CTA_SV,
     },
     en: {
-      seoTitle: "Castle conference venues north of Stockholm: compare | EventPartner",
+      seoTitle: "Castle conference venues north of Stockholm: compare",
       seoDescription:
         "Compare castles and manor houses for conferences north of Stockholm, with distance, capacity and accommodation. Get at least 3 curated proposals, free of charge.",
       h1: "Castle conference venues north of Stockholm",

@@ -8,7 +8,7 @@ import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 const COPY = {
   sv: {
-    title: "Konferens i Sverige: hitta rätt plats och anläggning | EventPartner",
+    title: "Konferens i Sverige: hitta rätt plats och anläggning",
     description:
       "Hitta konferens i Sverige: nära Arlanda, i Stockholms skärgård och på slott norr om Stockholm. Få minst 3 handplockade förslag, kostnadsfritt.",
     crumb: "Konferens",
@@ -18,7 +18,7 @@ const COPY = {
     allText: "Guide till Stockholm, Göteborg och Malmö samt formulär för förfrågan.",
   },
   en: {
-    title: "Conference venues in Sweden: find the right place | EventPartner",
+    title: "Conference venues in Sweden: find the right place",
     description:
       "Find conference venues in Sweden: near Arlanda, in the Stockholm archipelago and in castles north of Stockholm. Get at least 3 curated proposals, free of charge.",
     crumb: "Conferences",
