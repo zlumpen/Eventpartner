@@ -2,7 +2,9 @@ import { COUNTRIES, getCountryBySlug } from "@/data/countries";
 import { CountryPageClient } from "./CountryPageClient";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
-import { JsonLd, breadcrumbJsonLd, venueListJsonLd } from "@/lib/jsonld";
+import { JsonLd, breadcrumbJsonLd, venueListJsonLd, faqJsonLd } from "@/lib/jsonld";
+import { getCountryGuide } from "@/data/countryGuides";
+import { CountryGuide } from "@/components/country/CountryGuide";
 
 // Generate static pages for all countries with data
 export function generateStaticParams() {
@@ -18,14 +20,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const sv = locale === "sv";
   const name = sv ? country.nameSv || country.name : country.name;
   const venueCount = sv ? country.venues.replace(/,/g, " ") : country.venues;
+  const guide = getCountryGuide(slug, locale);
 
   return pageMetadata({
     locale,
     path: `/land/${slug}`,
-    title: sv ? `Eventlokaler i ${name}` : `Event Venues in ${name}`,
-    description: sv
+    title: guide?.seoTitle ?? (sv ? `Eventlokaler i ${name}` : `Event Venues in ${name}`),
+    description: guide?.seoDescription ?? (sv
       ? `Hitta de bästa event- och konferenslokalerna i ${name}. ${venueCount} venues tillgängliga. Skicka din förfrågan idag — helt kostnadsfritt.`
-      : `Find the best event and conference venues in ${name}. ${country.venues} venues available. Submit your inquiry today — free of charge.`,
+      : `Find the best event and conference venues in ${name}. ${country.venues} venues available. Submit your inquiry today — free of charge.`),
   });
 }
 
@@ -36,6 +39,7 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
 
   const sv = locale === "sv";
   const name = sv ? country.nameSv || country.name : country.name;
+  const guide = getCountryGuide(slug, locale);
 
   return (
     <>
@@ -51,9 +55,10 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
             country.topVenues,
             name,
           ),
+          ...(guide ? [faqJsonLd(guide.faqs)] : []),
         ]}
       />
-      <CountryPageClient country={country} />
+      <CountryPageClient country={country} guide={guide ? <CountryGuide guide={guide} /> : undefined} />
     </>
   );
 }
