@@ -23,6 +23,7 @@ const nextConfig: NextConfig = {
       "/logo-:name.html",
       "/inspo/:path*",
       "/venue-packages.html",
+      "/venues.html",
       "/mockups/:path*",
     ].map((source) => ({
       source,
