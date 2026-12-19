@@ -2,6 +2,7 @@ import { COUNTRIES, getCountryBySlug } from "@/data/countries";
 import { CountryPageClient } from "./CountryPageClient";
 import { notFound } from "next/navigation";
 import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbJsonLd, venueListJsonLd } from "@/lib/jsonld";
 
 // Generate static pages for all countries with data
 export function generateStaticParams() {
@@ -28,10 +29,31 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   });
 }
 
-export default async function CountryPage({ params }: { params: Promise<{ slug: string }> }) {
-  const { slug } = await params;
+export default async function CountryPage({ params }: { params: Promise<{ locale: string; slug: string }> }) {
+  const { locale, slug } = await params;
   const country = getCountryBySlug(slug);
   if (!country) notFound();
 
-  return <CountryPageClient country={country} />;
+  const sv = locale === "sv";
+  const name = sv ? country.nameSv || country.name : country.name;
+
+  return (
+    <>
+      <JsonLd
+        data={[
+          breadcrumbJsonLd([
+            { name: "EventPartner", path: `/${locale}` },
+            { name: sv ? "Eventlokaler" : "Event venues", path: `/${locale}` },
+            { name, path: `/${locale}/land/${slug}` },
+          ]),
+          venueListJsonLd(
+            sv ? `Populära eventlokaler i ${name}` : `Top event venues in ${name}`,
+            country.topVenues,
+            name,
+          ),
+        ]}
+      />
+      <CountryPageClient country={country} />
+    </>
+  );
 }
