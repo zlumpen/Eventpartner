@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/data/countries";
+import { CONFERENCE_PAGES } from "@/data/conferencePages";
 
 const BASE = "https://eventpartner.io";
 const SITE_CONTENT_UPDATED = "2026-12-19";
@@ -39,5 +40,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticEntries = STATIC_PATHS.flatMap(entry);
   const countryEntries = COUNTRIES.flatMap((c) => entry(`/land/${c.slug}`));
 
-  return [...staticEntries, ...countryEntries];
+  const conferenceEntries = [
+    ...entry("/konferens"),
+    ...CONFERENCE_PAGES.flatMap((p) => entry(`/konferens/${p.slug}`)),
+  ];
+
+  return [...staticEntries, ...countryEntries, ...conferenceEntries];
 }

@@ -4,7 +4,15 @@ import type { CountryGuideContent } from "@/data/countryGuides";
  * Server-rendered SEO guide for a country page: intro text, city overview,
  * planning tips and FAQ. Plain HTML (no client JS) so crawlers get all text.
  */
-export function CountryGuide({ guide }: { guide: CountryGuideContent }) {
+export function CountryGuide({
+  guide,
+  links,
+  linksHeading,
+}: {
+  guide: CountryGuideContent;
+  links?: { href: string; label: string }[];
+  linksHeading?: string;
+}) {
   return (
     <section className="w-full px-6 md:px-10 pb-16 md:pb-24">
       <div className="max-w-[1100px] mx-auto space-y-14 md:space-y-20">
@@ -59,6 +67,26 @@ export function CountryGuide({ guide }: { guide: CountryGuideContent }) {
             ))}
           </ul>
         </div>
+
+        {links && links.length > 0 && (
+          <div>
+            <h2 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-[var(--text-primary)] mb-6">
+              {linksHeading}
+            </h2>
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {links.map((l) => (
+                <li key={l.href}>
+                  <a
+                    href={l.href}
+                    className="block rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-5 text-[var(--text-primary)] font-medium hover:border-[#81D8D0] transition-colors"
+                  >
+                    {l.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        )}
 
         {/* FAQ */}
         <div className="max-w-3xl">
