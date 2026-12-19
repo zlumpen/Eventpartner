@@ -551,7 +551,7 @@ export function RequestFormSection({ cms }: { cms?: {
             </p>
           </div>
           <a
-            href="/venues"
+            href={`/${locale}/venues`}
             className="group w-full md:w-auto shrink-0 inline-flex justify-center items-center gap-2 px-6 py-3.5 rounded-xl text-[14px] font-medium text-white transition-all hover:-translate-y-0.5"
             style={{ background: "linear-gradient(135deg,#5B3EE8,#7A5CF0)", boxShadow: "0 8px 24px rgba(91,62,232,0.30)" }}
           >

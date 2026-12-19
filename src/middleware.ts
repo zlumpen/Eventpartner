@@ -30,16 +30,26 @@ export default function middleware(request: NextRequest) {
     return NextResponse.rewrite(url);
   }
 
-  // Hidden venues page (Cvent marketing packages for venues, noindex).
-  // Served from public/venues.html, outside the /en and /sv locale routing.
-  // Remove the noindex meta in venues.html (and replace with a proper
-  // [locale]/venues page) when the page is released with SEO.
-  if (pathname === "/venues" || pathname === "/venues/") {
+  // Venues pages (Cvent marketing packages for venues). One pre-rendered file per
+  // language, built by scripts/build-venues-pages.mjs from public/venues.html.
+  const venuesMatch = pathname.match(/^\/(sv|en|no|da)\/venues\/?$/);
+  if (venuesMatch) {
     const url = request.nextUrl.clone();
-    url.pathname = "/venues.html";
-    const res = NextResponse.rewrite(url);
-    res.headers.set("X-Robots-Tag", "noindex, nofollow");
-    return res;
+    url.pathname = `/venues-${venuesMatch[1]}.html`;
+    return NextResponse.rewrite(url);
+  }
+  // Old address /venues (also used in campaign links as /venues?lang=da):
+  // send the visitor to the page in their language. Swedish is the default.
+  if (pathname === "/venues" || pathname === "/venues/") {
+    const valid = ["sv", "en", "no", "da"];
+    const asked = request.nextUrl.searchParams.get("lang") || "";
+    const first = (request.headers.get("accept-language") || "").split(",")[0].trim().toLowerCase().split("-")[0];
+    const fromBrowser = ({ sv: "sv", nb: "no", nn: "no", no: "no", da: "da", en: "en" } as Record<string, string>)[first];
+    const lang = valid.includes(asked) ? asked : fromBrowser || "sv";
+    const url = request.nextUrl.clone();
+    url.pathname = `/${lang}/venues`;
+    url.searchParams.delete("lang");
+    return NextResponse.redirect(url, 307);
   }
 
   return handleI18n(request);

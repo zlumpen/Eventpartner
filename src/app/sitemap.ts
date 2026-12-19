@@ -53,5 +53,17 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...CONFERENCE_PAGES.map((p) => svOnly(`/konferens/${p.slug}`)),
   ];
 
-  return [...staticEntries, ...countryEntries, ...conferenceEntries];
+  // Venues pages: pre-rendered per language (sv, en, no, da)
+  const VENUE_LANGS = { sv: "sv", en: "en", no: "nb", da: "da" } as const;
+  const venueEntries = Object.keys(VENUE_LANGS).map((l) => ({
+    url: `${BASE}/${l}/venues`,
+    lastModified: now,
+    alternates: {
+      languages: Object.fromEntries(
+        Object.entries(VENUE_LANGS).map(([path, code]) => [code, `${BASE}/${path}/venues`]),
+      ),
+    },
+  }));
+
+  return [...staticEntries, ...countryEntries, ...conferenceEntries, ...venueEntries];
 }

@@ -32,7 +32,7 @@ interface NavLink {
   href: string;
   disabled?: boolean;
   hasDropdown?: boolean;
-  /** Link outside locale routing (e.g. /venues is served from public/venues.html) */
+  /** Plain link (the venues pages are pre-rendered files: public/venues-<lang>.html) */
   plain?: boolean;
 }
 
@@ -43,10 +43,11 @@ interface NavCMS {
 
 export function Navbar({ cms }: { cms?: NavCMS }) {
   const t = useTranslations('nav');
+  const navLocale = useLocale();
   const NAV_LINKS: NavLink[] = [
     { label: t('vip'), href: "/vip" },
     { label: t('customize'), href: "/customize" },
-    { label: t('venues'), href: "/venues", plain: true },
+    { label: t('venues'), href: `/${navLocale}/venues`, plain: true },
     { label: t('shop'), href: "/shop" },
     { label: t('about'), href: "/about" },
     { label: t('leadership'), href: "/leadership" },
