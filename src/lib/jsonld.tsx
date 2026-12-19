@@ -35,6 +35,12 @@ export function organizationJsonLd(locale: string) {
       "https://www.linkedin.com/company/eventpartner-global",
       "https://www.instagram.com/eventpartner.io/",
     ],
+    contactPoint: {
+      "@type": "ContactPoint",
+      email: "bookings@eventpartner.io",
+      contactType: "sales",
+      availableLanguage: ["Swedish", "English"],
+    },
   };
 }
 

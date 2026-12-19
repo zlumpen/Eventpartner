@@ -17,6 +17,18 @@ const nextConfig: NextConfig = {
       },
     ];
   },
+  async headers() {
+    // Internal working files in /public: keep them out of search results.
+    return [
+      "/logo-:name.html",
+      "/inspo/:path*",
+      "/venue-packages.html",
+      "/mockups/:path*",
+    ].map((source) => ({
+      source,
+      headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+    }));
+  },
   webpack: (config) => {
     config.externals.push({
       "utf-8-validate": "commonjs utf-8-validate",

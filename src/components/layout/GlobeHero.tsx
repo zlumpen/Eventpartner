@@ -151,11 +151,11 @@ export function GlobeHero({ cms }: { cms?: GlobeHeroCMS }) {
             style={{ perspective: "600px" }}
             suppressHydrationWarning
           >
-            {h1.split(" ").map((w, i) => <span key={`a${i}`} className="hero-word inline-block mr-[0.25em]">{w}</span>)}
+            {h1.split(" ").map((w, i) => <span key={`a${i}`} className="hero-word inline-block">{w}</span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
             <br />
-            {h2 && h2.split(" ").map((w, i) => <span key={`b${i}`} className="hero-word inline-block mr-[0.25em]">{w}</span>)}
+            {h2 && h2.split(" ").map((w, i) => <span key={`b${i}`} className="hero-word inline-block">{w}</span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
             <span className="font-light text-white block mt-2">
-              {accent.split(" ").filter((w) => w !== "—" && w !== "-").map((w, i) => <span key={`c${i}`} className={`hero-word inline-block mr-[0.25em] ${/EventPartner/i.test(w) ? "text-tiffany italic" : ""}`}>{w}</span>)}
+              {accent.split(" ").filter((w) => w !== "—" && w !== "-").map((w, i) => <span key={`c${i}`} className={`hero-word inline-block ${/EventPartner/i.test(w) ? "text-tiffany italic" : ""}`}>{w}</span>).flatMap((el, i) => (i ? [" ", el] : [el]))}
             </span>
           </h1>
           <p className="mt-7 max-w-[520px] text-white/80 text-base md:text-lg font-light leading-relaxed drop-shadow-lg">
