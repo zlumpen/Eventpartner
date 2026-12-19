@@ -141,14 +141,14 @@ function CartView({
     <>
       {/* Header */}
       <div className="flex items-center justify-between px-6 py-5 border-b border-[var(--border-default)]">
-        <h2 className="text-lg font-display font-semibold text-[var(--text-primary)]">
+        <p role="heading" aria-level={2} className="text-lg font-display font-semibold text-[var(--text-primary)]">
           {t('title')}
           {totalQuantity > 0 && (
             <span className="ml-2 text-sm font-normal text-[var(--text-secondary)]">
               ({totalQuantity} {totalQuantity === 1 ? t('item') : t('items')})
             </span>
           )}
-        </h2>
+        </p>
         <button
           onClick={closeCart}
           className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-[var(--bg-card)] transition-colors"

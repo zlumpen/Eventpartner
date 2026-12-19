@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/data/countries";
 import { CONFERENCE_PAGES } from "@/data/conferencePages";
+import { GUIDE_SLUGS } from "@/data/countryGuides";
 
 const BASE = "https://eventpartner.io";
 const SITE_CONTENT_UPDATED = "2026-12-19";
@@ -38,11 +39,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }));
 
   const staticEntries = STATIC_PATHS.flatMap(entry);
-  const countryEntries = COUNTRIES.flatMap((c) => entry(`/land/${c.slug}`));
+  const countryEntries = COUNTRIES.filter((c) => GUIDE_SLUGS.includes(c.slug)).flatMap((c) =>
+    entry(`/land/${c.slug}`),
+  );
 
+  // Swedish only for now (no English versions yet)
+  const svOnly = (path: string): MetadataRoute.Sitemap[number] => ({
+    url: `${BASE}/sv${path}`,
+    lastModified: now,
+  });
   const conferenceEntries = [
-    ...entry("/konferens"),
-    ...CONFERENCE_PAGES.flatMap((p) => entry(`/konferens/${p.slug}`)),
+    svOnly("/konferens"),
+    ...CONFERENCE_PAGES.map((p) => svOnly(`/konferens/${p.slug}`)),
   ];
 
   return [...staticEntries, ...countryEntries, ...conferenceEntries];

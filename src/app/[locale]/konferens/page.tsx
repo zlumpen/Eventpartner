@@ -3,14 +3,15 @@ import { ChevronRight } from "lucide-react";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CONFERENCE_PAGES } from "@/data/conferencePages";
-import { pageMetadata } from "@/lib/seo";
+import { svOnlyMetadata } from "@/lib/seo";
+import { notFound } from "next/navigation";
 import { JsonLd, breadcrumbJsonLd } from "@/lib/jsonld";
 
 const COPY = {
   sv: {
     title: "Konferens i Sverige: hitta rätt plats och anläggning",
     description:
-      "Hitta konferens i Sverige: nära Arlanda, i Stockholms skärgård och på slott norr om Stockholm. Få minst 3 handplockade förslag, kostnadsfritt.",
+      "Hitta konferens i Sverige: nära Arlanda, i Stockholms skärgård och på slott nära Stockholm. Få minst 3 handplockade förslag, kostnadsfritt.",
     crumb: "Konferens",
     h1: "Konferens i Sverige",
     lead: "Välj plats efter hur gruppen reser och vilken miljö ni vill ha. Vi jämför anläggningar och tar fram förslag.",
@@ -31,14 +32,15 @@ const COPY = {
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const t = COPY[locale === "sv" ? "sv" : "en"];
-  return pageMetadata({ locale, path: "/konferens", title: t.title, description: t.description });
+  if (locale !== "sv") return {};
+  return svOnlyMetadata({ path: "/konferens", title: COPY.sv.title, description: COPY.sv.description });
 }
 
 export default async function Hub({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
-  const sv = locale === "sv";
-  const t = COPY[sv ? "sv" : "en"];
+  if (locale !== "sv") notFound();
+  const sv = true;
+  const t = COPY.sv;
 
   return (
     <>

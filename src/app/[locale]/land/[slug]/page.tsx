@@ -30,6 +30,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     description: guide?.seoDescription ?? (sv
       ? `Hitta de bästa event- och konferenslokalerna i ${name}. ${venueCount} venues tillgängliga. Skicka din förfrågan idag — helt kostnadsfritt.`
       : `Find the best event and conference venues in ${name}. ${country.venues} venues available. Submit your inquiry today — free of charge.`),
+    noindex: !guide,
   });
 }
 
@@ -63,7 +64,7 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
           ...(guide ? [faqJsonLd(guide.faqs)] : []),
         ]}
       />
-      <CountryPageClient country={country} guide={guide ? <CountryGuide guide={guide} links={slug === "sweden" ? confLinks : undefined} linksHeading={sv ? "Konferens efter plats" : "Conferences by location"} /> : undefined} />
+      <CountryPageClient country={country} heading={guide?.seoTitle} guide={guide ? <CountryGuide guide={guide} links={slug === "sweden" && sv ? confLinks : undefined} linksHeading="Konferens efter plats" /> : undefined} />
     </>
   );
 }

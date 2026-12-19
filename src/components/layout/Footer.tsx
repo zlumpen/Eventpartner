@@ -65,6 +65,13 @@ const FOOTER_LINKS_SV: typeof FOOTER_LINKS = {
   },
 };
 
+const NORDIC_LINKS = [
+  { slug: "sweden", sv: "Sverige", en: "Sweden" },
+  { slug: "denmark", sv: "Danmark", en: "Denmark" },
+  { slug: "norway", sv: "Norge", en: "Norway" },
+  { slug: "finland", sv: "Finland", en: "Finland" },
+];
+
 const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/eventpartner.io/", Icon: Instagram },
   { label: "LinkedIn", href: "https://www.linkedin.com/company/eventpartner-global", Icon: Linkedin },
@@ -450,6 +457,25 @@ export function Footer({ cms }: { cms?: FooterCMS }) {
           </a>
         </div>
       </div>
+
+      {/* Always-visible crawlable links to the priority markets (SEO: internal links in server HTML) */}
+      <nav aria-label={svLocale ? "Populära länder" : "Popular countries"} className="px-6 md:px-10 pb-8">
+        <div className="max-w-[1200px] mx-auto flex flex-wrap items-center gap-x-5 gap-y-2">
+          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-white/40">
+            {svLocale ? "Event och konferens i" : "Events and conferences in"}
+          </span>
+          {NORDIC_LINKS.map((c) => (
+            <Link key={c.slug} href={`/land/${c.slug}`} className="text-sm text-white/60 hover:text-tiffany transition-colors">
+              {svLocale ? c.sv : c.en}
+            </Link>
+          ))}
+          {svLocale && (
+            <Link href="/konferens" className="text-sm text-white/60 hover:text-tiffany transition-colors">
+              Konferens i Sverige
+            </Link>
+          )}
+        </div>
+      </nav>
 
       {/* Bottom bar */}
       <div className="px-6 md:px-10 py-5 border-t border-white/[0.04]">

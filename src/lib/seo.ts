@@ -15,17 +15,21 @@ export function pageMetadata({
   path,
   title,
   description,
+  noindex,
 }: {
   locale: string;
   /** Path WITHOUT locale prefix, e.g. "/shop" or "" for the homepage. */
   path: string;
   title: string;
   description: string;
+  /** Thin pages: keep out of the index but let crawlers follow links. */
+  noindex?: boolean;
 }): Metadata {
   const url = `/${locale}${path}`;
   return {
     title,
     description,
+    ...(noindex ? { robots: { index: false, follow: true } } : {}),
     alternates: {
       canonical: url,
       languages: {
@@ -40,6 +44,7 @@ export function pageMetadata({
       url,
       siteName: SITE_NAME,
       type: "website",
+      images: [{ url: `/${locale}/opengraph-image`, width: 1200, height: 630 }],
       locale: locale === "sv" ? "sv_SE" : "en_US",
       alternateLocale: locale === "sv" ? "en_US" : "sv_SE",
     },
@@ -47,6 +52,13 @@ export function pageMetadata({
       card: "summary_large_image",
       title,
       description,
+      images: [`/${locale}/opengraph-image`],
     },
   };
+}
+
+/** Pages that exist in Swedish only (no English counterpart yet). */
+export function svOnlyMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+  const base = pageMetadata({ locale: "sv", path, title, description });
+  return { ...base, alternates: { canonical: `/sv${path}`, languages: { sv: `/sv${path}` } } };
 }

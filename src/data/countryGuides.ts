@@ -30,7 +30,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     sv: {
       seoTitle: "Konferenslokaler och eventlokaler i Sverige",
       seoDescription:
-        "Hitta konferenslokal, mässhall eller eventlokal i Stockholm, Göteborg, Malmö och resten av Sverige. Skicka en förfrågan så får du minst 3 handplockade förslag — kostnadsfritt.",
+        "Hitta konferenslokal eller eventlokal i Stockholm, Göteborg, Malmö och resten av Sverige. Få minst 3 handplockade förslag, kostnadsfritt.",
       introHeading: "Boka event och konferens i Sverige",
       intro: [
         "Sverige har ett av Nordens mest utvecklade utbud för möten och event. Från stora mässhallar och kongresscenter som tar tiotusentals besökare till mindre konferensanläggningar för kick-offs, styrelsemöten och företagsmiddagar. Det gör det enkelt att hitta något som passar, men också svårt att överblicka när du ska jämföra lokaler, kapacitet och tillgänglighet.",
@@ -109,7 +109,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     en: {
       seoTitle: "Conference and Event Venues in Sweden",
       seoDescription:
-        "Find a conference venue, exhibition hall or event space in Stockholm, Gothenburg, Malmö and across Sweden. Submit an inquiry and get at least 3 curated proposals — free of charge.",
+        "Find a conference venue or event space in Stockholm, Gothenburg, Malmö and across Sweden. Get at least 3 curated proposals, free of charge.",
       introHeading: "Book an event or conference in Sweden",
       intro: [
         "Sweden has one of the most developed meeting and event markets in the Nordics. Options range from large exhibition halls and congress centres that host tens of thousands of visitors to smaller conference venues for kick-offs, board meetings and company dinners. That makes it easy to find something that fits, but hard to compare venues, capacity and availability on your own.",
@@ -190,7 +190,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     sv: {
       seoTitle: "Konferenslokaler och eventlokaler i Norge",
       seoDescription:
-        "Hitta konferenslokal, kongresscenter eller eventlokal i Oslo, Bergen, Trondheim och resten av Norge. Skicka en förfrågan så får du minst 3 handplockade förslag — kostnadsfritt.",
+        "Hitta konferenslokal eller eventlokal i Oslo, Bergen, Trondheim och resten av Norge. Få minst 3 handplockade förslag, kostnadsfritt.",
       introHeading: "Boka event och konferens i Norge",
       intro: [
         "Norge har ett brett utbud för möten och event, från stora kongresscenter och arenor som tar flera tusen besökare till anläggningar vid fjordarna för kick-offs och företagsresor. Avstånden är stora och många gäster behöver resa, så valet av ort och lokal påverkar hela upplevelsen.",
@@ -269,7 +269,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     en: {
       seoTitle: "Conference and Event Venues in Norway",
       seoDescription:
-        "Find a conference venue, congress centre or event space in Oslo, Bergen, Trondheim and across Norway. Submit an inquiry and get at least 3 curated proposals — free of charge.",
+        "Find a conference venue or event space in Oslo, Bergen, Trondheim and across Norway. Get at least 3 curated proposals, free of charge.",
       introHeading: "Book an event or conference in Norway",
       intro: [
         "Norway has a wide range of venues for meetings and events, from large congress centres and arenas hosting thousands of visitors to fjord-side venues for kick-offs and company trips. Distances are long and many guests need to travel, so the choice of city and venue shapes the whole experience.",
@@ -350,7 +350,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     sv: {
       seoTitle: "Konferenslokaler och eventlokaler i Danmark",
       seoDescription:
-        "Hitta konferenslokal, kongresscenter eller eventlokal i Köpenhamn, Aarhus, Aalborg och resten av Danmark. Skicka en förfrågan så får du minst 3 handplockade förslag — kostnadsfritt.",
+        "Hitta konferenslokal eller eventlokal i Köpenhamn, Aarhus, Aalborg och resten av Danmark. Få minst 3 handplockade förslag, kostnadsfritt.",
       introHeading: "Boka event och konferens i Danmark",
       intro: [
         "Danmark är ett litet land med goda förbindelser, vilket gör det enkelt att samla gäster från hela Norden. Utbudet sträcker sig från Bella Center i Köpenhamn, ett av Nordens största kongresscenter, till regionala konferensanläggningar i Jylland för kick-offs och företagsevent.",
@@ -429,7 +429,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     en: {
       seoTitle: "Conference and Event Venues in Denmark",
       seoDescription:
-        "Find a conference venue, congress centre or event space in Copenhagen, Aarhus, Aalborg and across Denmark. Submit an inquiry and get at least 3 curated proposals — free of charge.",
+        "Find a conference venue or event space in Copenhagen, Aarhus, Aalborg and across Denmark. Get at least 3 curated proposals, free of charge.",
       introHeading: "Book an event or conference in Denmark",
       intro: [
         "Denmark is a compact country with excellent connections, which makes it easy to gather guests from across the Nordics. Venues range from Bella Center in Copenhagen, one of the largest congress centres in the Nordics, to regional conference venues in Jutland for kick-offs and company events.",
@@ -510,7 +510,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     sv: {
       seoTitle: "Konferenslokaler och eventlokaler i Finland",
       seoDescription:
-        "Hitta konferenslokal, kongresscenter eller eventlokal i Helsingfors, Tammerfors, Åbo och resten av Finland. Skicka en förfrågan så får du minst 3 handplockade förslag — kostnadsfritt.",
+        "Hitta konferenslokal eller eventlokal i Helsingfors, Tammerfors, Åbo och resten av Finland. Få minst 3 handplockade förslag, kostnadsfritt.",
       introHeading: "Boka event och konferens i Finland",
       intro: [
         "Finland har ett starkt utbud för möten och event, med stora mässcentrum och kongresshus i Helsingfors och flera regionala städer som är bra alternativ till huvudstaden. Många finska event bygger också på lokala traditioner, till exempel bastu, vilket kan vara en del av upplevelsen för gäster från andra länder.",
@@ -589,7 +589,7 @@ const GUIDES: Record<string, LocaleGuides> = {
     en: {
       seoTitle: "Conference and Event Venues in Finland",
       seoDescription:
-        "Find a conference venue, congress centre or event space in Helsinki, Tampere, Turku and across Finland. Submit an inquiry and get at least 3 curated proposals — free of charge.",
+        "Find a conference venue or event space in Helsinki, Tampere, Turku and across Finland. Get at least 3 curated proposals, free of charge.",
       introHeading: "Book an event or conference in Finland",
       intro: [
         "Finland has a strong offering for meetings and events, with large exhibition centres and congress halls in Helsinki and several regional cities that make good alternatives to the capital. Many Finnish events also draw on local traditions such as sauna, which can be a memorable part of the experience for international guests.",
@@ -673,3 +673,6 @@ export function getCountryGuide(slug: string, locale: string): CountryGuideConte
   if (!entry) return null;
   return locale === "sv" ? entry.sv : entry.en;
 }
+
+/** Country slugs that have a full guide. Only these are indexable and in the sitemap. */
+export const GUIDE_SLUGS = Object.keys(GUIDES);
