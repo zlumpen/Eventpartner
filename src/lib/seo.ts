@@ -56,3 +56,9 @@ export function pageMetadata({
     },
   };
 }
+
+/** Pages that exist in Swedish only (no English counterpart yet). */
+export function svOnlyMetadata({ path, title, description }: { path: string; title: string; description: string }): Metadata {
+  const base = pageMetadata({ locale: "sv", path, title, description });
+  return { ...base, alternates: { canonical: `/sv${path}`, languages: { sv: `/sv${path}` } } };
+}

@@ -469,6 +469,11 @@ export function Footer({ cms }: { cms?: FooterCMS }) {
               {svLocale ? c.sv : c.en}
             </Link>
           ))}
+          {svLocale && (
+            <Link href="/konferens" className="text-sm text-white/60 hover:text-tiffany transition-colors">
+              Konferens i Sverige
+            </Link>
+          )}
         </div>
       </nav>
 

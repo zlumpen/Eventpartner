@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/data/countries";
+import { CONFERENCE_PAGES } from "@/data/conferencePages";
 import { GUIDE_SLUGS } from "@/data/countryGuides";
 
 const BASE = "https://eventpartner.io";
@@ -42,5 +43,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     entry(`/land/${c.slug}`),
   );
 
-  return [...staticEntries, ...countryEntries];
+  // Swedish only for now (no English versions yet)
+  const svOnly = (path: string): MetadataRoute.Sitemap[number] => ({
+    url: `${BASE}/sv${path}`,
+    lastModified: now,
+  });
+  const conferenceEntries = [
+    svOnly("/konferens"),
+    ...CONFERENCE_PAGES.map((p) => svOnly(`/konferens/${p.slug}`)),
+  ];
+
+  return [...staticEntries, ...countryEntries, ...conferenceEntries];
 }

@@ -5,6 +5,7 @@ import { pageMetadata } from "@/lib/seo";
 import { JsonLd, breadcrumbJsonLd, venueListJsonLd, faqJsonLd } from "@/lib/jsonld";
 import { getCountryGuide } from "@/data/countryGuides";
 import { CountryGuide } from "@/components/country/CountryGuide";
+import { CONFERENCE_PAGES } from "@/data/conferencePages";
 
 // Generate static pages for all countries with data
 export function generateStaticParams() {
@@ -41,6 +42,10 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
   const sv = locale === "sv";
   const name = sv ? country.nameSv || country.name : country.name;
   const guide = getCountryGuide(slug, locale);
+  const confLinks = CONFERENCE_PAGES.map((p) => ({
+    href: `/${locale}/konferens/${p.slug}`,
+    label: p.label[sv ? "sv" : "en"],
+  }));
 
   return (
     <>
@@ -59,7 +64,7 @@ export default async function CountryPage({ params }: { params: Promise<{ locale
           ...(guide ? [faqJsonLd(guide.faqs)] : []),
         ]}
       />
-      <CountryPageClient country={country} heading={guide?.seoTitle} guide={guide ? <CountryGuide guide={guide} /> : undefined} />
+      <CountryPageClient country={country} heading={guide?.seoTitle} guide={guide ? <CountryGuide guide={guide} links={slug === "sweden" && sv ? confLinks : undefined} linksHeading="Konferens efter plats" /> : undefined} />
     </>
   );
 }
