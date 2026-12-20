@@ -3,7 +3,8 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
+import { fixClaims } from "@/lib/venueCount";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -28,6 +29,7 @@ interface ExitCMS {
 }
 
 export function ExitIntentPopup({ cms }: { cms?: ExitCMS }) {
+  const sv = useLocale() === "sv";
   const [show, setShow] = useState(false);
   const [dismissed, setDismissed] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -154,23 +156,23 @@ export function ExitIntentPopup({ cms }: { cms?: ExitCMS }) {
                   <div className="w-12 h-12 rounded-full bg-tiffany/10 border border-tiffany/20 flex items-center justify-center mx-auto mb-4">
                     <span className="text-tiffany text-xl">✓</span>
                   </div>
-                  <h3 className="font-display text-xl font-medium text-white mb-2">Thank you!</h3>
-                  <p className="text-[14px] text-white/50">We'll be in touch shortly.</p>
+                  <h3 className="font-display text-xl font-medium text-white mb-2">{sv ? "Tack!" : "Thank you!"}</h3>
+                  <p className="text-[14px] text-white/50">{sv ? "Vi hör av oss inom kort." : "We'll be in touch shortly."}</p>
                 </motion.div>
               ) : (
                 /* Form state */
                 <>
                   <div className="mb-6">
                     <span className="font-mono text-[9px] uppercase tracking-[0.15em] text-tiffany/70 block mb-3">
-                      {cms?.label || "Before you go"}
+                      {cms?.label || (sv ? "Innan du går" : "Before you go")}
                     </span>
                     <h3 className="font-display text-2xl md:text-3xl font-medium text-white tracking-tight leading-tight mb-3">
-                      {cms?.headline || "Let us find your"}
+                      {cms?.headline || (sv ? "Låt oss hitta er" : "Let us find your")}
                       <br />
-                      <span className="italic font-light text-white/50">{cms?.headlineAccent || "perfect venue."}</span>
+                      <span className="italic font-light text-white/50">{cms?.headlineAccent || (sv ? "perfekta lokal." : "perfect venue.")}</span>
                     </h3>
                     <p className="text-[14px] text-white/40 leading-relaxed">
-                      {cms?.description || "Leave your details and we'll contact you shortly."}
+                      {fixClaims(cms?.description, sv) || (sv ? "Lämna era uppgifter så kontaktar vi er inom kort." : "Leave your details and we'll contact you shortly.")}
                     </p>
                   </div>
 
@@ -178,27 +180,27 @@ export function ExitIntentPopup({ cms }: { cms?: ExitCMS }) {
                     <input
                       type="text"
                       name="name"
-                      placeholder="Name"
+                      placeholder={sv ? "Namn" : "Name"}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-white/25 focus:outline-none focus:border-tiffany/30 transition-colors duration-200"
                     />
                     <input
                       type="email"
                       name="email"
-                      placeholder="Email"
+                      placeholder={sv ? "E-post" : "Email"}
                       required
                       className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-white/25 focus:outline-none focus:border-tiffany/30 transition-colors duration-200"
                     />
                     <input
                       type="text"
                       name="company"
-                      placeholder="Company (optional)"
+                      placeholder={sv ? "Företag (valfritt)" : "Company (optional)"}
                       className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-white/25 focus:outline-none focus:border-tiffany/30 transition-colors duration-200"
                     />
                     <textarea
                       name="whatAbout"
                       rows={3}
-                      placeholder={cms?.whatAboutPlaceholder || "Tell us briefly how we can help"}
+                      placeholder={cms?.whatAboutPlaceholder || (sv ? "Berätta kort hur vi kan hjälpa till" : "Tell us briefly how we can help")}
                       className="w-full px-4 py-3 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white text-[14px] placeholder:text-white/25 focus:outline-none focus:border-tiffany/30 transition-colors duration-200 resize-none"
                     />
                     <button
@@ -206,17 +208,17 @@ export function ExitIntentPopup({ cms }: { cms?: ExitCMS }) {
                       disabled={loading}
                       className="w-full py-3 rounded-xl bg-tiffany text-[#0A0A0A] font-medium text-[14px] hover:bg-[#5EC4BA] transition-colors duration-200 mt-2 disabled:opacity-60"
                     >
-                      {loading ? "Sending…" : cms?.button || "Send inquiry →"}
+                      {loading ? (sv ? "Skickar…" : "Sending…") : cms?.button || (sv ? "Skicka förfrågan →" : "Send inquiry →")}
                     </button>
                     {error && (
                       <p className="text-[12px] text-red-400 text-center">
-                        Something went wrong — please try again.
+                        {sv ? "Något gick fel. Försök igen." : "Something went wrong — please try again."}
                       </p>
                     )}
                   </form>
 
                   <p className="text-[11px] text-white/20 text-center mt-4">
-                    {cms?.privacy || "We never share your information. You can unsubscribe at any time."}
+                    {cms?.privacy || (sv ? "Vi delar aldrig era uppgifter. Ni kan avregistrera er när som helst." : "We never share your information. You can unsubscribe at any time.")}
                   </p>
                 </>
               )}
