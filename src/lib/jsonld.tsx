@@ -103,3 +103,19 @@ export function venueListJsonLd(
     })),
   };
 }
+
+/** Article markup for guides. Publisher is the organization defined in organizationJsonLd. */
+export function articleJsonLd(a: { title: string; description: string; path: string; published: string; updated: string }) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: a.title,
+    description: a.description,
+    inLanguage: "sv",
+    datePublished: a.published,
+    dateModified: a.updated,
+    mainEntityOfPage: `${SITE_URL}${a.path}`,
+    author: { "@id": `${SITE_URL}/#organization` },
+    publisher: { "@id": `${SITE_URL}/#organization` },
+  };
+}
