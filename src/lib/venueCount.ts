@@ -52,6 +52,11 @@ export function fixClaims(text: string | undefined, sv: boolean): string | undef
     .replace(/response within (24|48) ?h\b/gi, (m) => (m === m.toUpperCase() ? "STARTED WITHIN 12H" : "Started within 12h"))
     // "återkommer vi inom 23 timmar" → average
     .replace(/återkommer vi inom 23 timmar/gi, "återkommer vi i snitt inom 23 timmar")
-    .replace(/get back to you within 23 hours/gi, "get back to you within 23 hours on average");
+    .replace(/get back to you within 23 hours/gi, "get back to you within 23 hours on average")
+    // Exit popup: "så återkommer vi inom 24 timmar" / "— inom 24 timmar"
+    .replace(/återkommer vi inom (24|48) timmar/gi, "påbörjar vi er förfrågan inom 12 timmar")
+    .replace(/get back to you within (24|48) hours/gi, "start on your inquiry within 12 hours")
+    .replace(/\s?[—–-]\s?inom (24|48) timmar/gi, "")
+    .replace(/\s?[—–-]\s?within (24|48) hours/gi, "");
   return t;
 }

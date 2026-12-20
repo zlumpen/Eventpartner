@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
 import { useLocale, useTranslations } from "next-intl";
+import { fixClaims } from "@/lib/venueCount";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
 
@@ -171,7 +172,7 @@ export function ExitIntentPopup({ cms }: { cms?: ExitCMS }) {
                       <span className="italic font-light text-white/50">{cms?.headlineAccent || (sv ? "perfekta lokal." : "perfect venue.")}</span>
                     </h3>
                     <p className="text-[14px] text-white/40 leading-relaxed">
-                      {cms?.description || (sv ? "Lämna era uppgifter så kontaktar vi er inom kort." : "Leave your details and we'll contact you shortly.")}
+                      {fixClaims(cms?.description, sv) || (sv ? "Lämna era uppgifter så kontaktar vi er inom kort." : "Leave your details and we'll contact you shortly.")}
                     </p>
                   </div>
 
