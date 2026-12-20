@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { COUNTRIES } from "@/data/countries";
 import { CONFERENCE_PAGES } from "@/data/conferencePages";
+import { GUIDES } from "@/data/guides";
 import { GUIDE_SLUGS } from "@/data/countryGuides";
 
 const BASE = "https://eventpartner.io";
@@ -52,6 +53,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     svOnly("/konferens"),
     ...CONFERENCE_PAGES.map((p) => svOnly(`/konferens/${p.slug}`)),
   ];
+  const guideEntries = [svOnly("/guider"), ...GUIDES.map((g) => svOnly(`/guider/${g.slug}`))];
 
   // Venues pages: pre-rendered per language (sv, en, no, da)
   const VENUE_LANGS = { sv: "sv", en: "en", no: "nb", da: "da" } as const;
@@ -65,5 +67,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   }));
 
-  return [...staticEntries, ...countryEntries, ...conferenceEntries, ...venueEntries];
+  return [...staticEntries, ...countryEntries, ...conferenceEntries, ...guideEntries, ...venueEntries];
 }

@@ -477,6 +477,11 @@ export function Footer({ cms }: { cms?: FooterCMS }) {
               Konferens i Sverige
             </Link>
           )}
+          {svLocale && (
+            <Link href="/guider" className="text-sm text-white/60 hover:text-tiffany transition-colors">
+              Guider
+            </Link>
+          )}
         </div>
       </nav>
 

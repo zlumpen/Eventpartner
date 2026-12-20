@@ -167,6 +167,19 @@ export function ConferencePage({
                   </span>
                 </Link>
               </li>
+              <li>
+                <Link
+                  href={`/${locale}/guider`}
+                  className="block rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] p-6 hover:border-[#81D8D0] transition-colors"
+                >
+                  <span className="block font-display text-lg font-medium text-[var(--text-primary)] mb-1">
+                    Guider för konferens och företagsevent
+                  </span>
+                  <span className="block text-sm text-[var(--text-muted)]">
+                    Checklistor och råd om planering, julbord och offerter.
+                  </span>
+                </Link>
+              </li>
             </ul>
           </div>
         </section>
