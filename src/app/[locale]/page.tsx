@@ -11,6 +11,7 @@ import { AboutSection } from "@/components/layout/AboutSection";
 import { FAQSection } from "@/components/layout/FAQSection";
 import { LogoTicker } from "@/components/layout/LogoTicker";
 import { Footer } from "@/components/layout/Footer";
+import { GuidesTeaser } from "@/components/layout/GuidesTeaser";
 import { ScrollSection } from "@/components/ui/ScrollSection";
 import { WebshopTeaser } from "@/components/layout/WebshopTeaser";
 import { HelioPartnerSection } from "@/components/layout/HelioPartnerSection";
@@ -154,6 +155,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           })),
         } : undefined} />
       </ScrollSection>
+
+      {/* 8b. Guides (Swedish only) */}
+      {locale === 'sv' && <GuidesTeaser />}
 
       {/* 9. Newsletter */}
       <NewsletterInline cms={data ? {
