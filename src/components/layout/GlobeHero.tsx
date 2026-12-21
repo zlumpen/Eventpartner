@@ -114,7 +114,7 @@ export function GlobeHero({ cms }: { cms?: GlobeHeroCMS }) {
   return (
     <>
       {/* ════ SECTION 1: Hero Intro ════ */}
-      <section className="relative w-full h-[100vh] min-h-[700px] flex flex-col justify-center" style={{ background: "#111" }} suppressHydrationWarning>
+      <section className="relative w-full min-h-[max(100vh,700px)] flex flex-col justify-end" style={{ background: "#111" }} suppressHydrationWarning>
         {/* Background slideshow */}
         <div className="absolute inset-0 z-0 overflow-hidden">
           <AnimatePresence initial={false}>
@@ -144,10 +144,10 @@ export function GlobeHero({ cms }: { cms?: GlobeHeroCMS }) {
         </div>
 
         {/* Hero copy — one left-aligned stack, anchored lower-left (reference layout) */}
-        <div className="absolute z-10 bottom-[18%] md:bottom-[20%] inset-x-0 px-6 md:px-10 lg:pl-[13%] lg:pr-14">
+        <div className="relative z-10 pt-36 pb-[18vh] md:pb-[20vh] px-6 md:px-10 lg:pl-[13%] lg:pr-14">
           <h1
             ref={headlineRef}
-            className="font-display text-5xl sm:text-6xl md:text-[4.5rem] lg:text-[5.75rem] font-light leading-[0.95] tracking-[-0.02em] text-white drop-shadow-xl max-w-3xl"
+            className="font-display text-5xl sm:text-6xl md:text-[4.5rem] lg:text-[min(5.75rem,13vh)] font-light leading-[0.95] tracking-[-0.02em] text-white drop-shadow-xl max-w-3xl"
             style={{ perspective: "600px" }}
             suppressHydrationWarning
           >
