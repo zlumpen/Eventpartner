@@ -1,10 +1,11 @@
 "use client";
 
 import Image from "next/image";
+import { useState } from "react";
 import { motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import {
-  ArrowRight, Check, Sparkles, Handshake, Wallet, Percent,
+  ArrowRight, Check, Sparkles, Handshake, Play, ExternalLink, Wallet, Percent,
   Target, BadgeCheck, Clock, ShieldCheck,
 } from "lucide-react";
 import { openBookingPicker } from "@/components/booking/BookingModal";
@@ -34,11 +35,58 @@ function Label({ left, right }: { left: string; right?: string }) {
   );
 }
 
-function ProductVisual({ p }: { p: CventProduct }) {
-  if (!p.image) return null;
+
+/** Click-to-play YouTube facade: thumbnail + play button, iframe only after click. */
+function VideoPlayer({ id, title }: { id: string; title: string }) {
+  const [play, setPlay] = useState(false);
   return (
-    <div className="relative rounded-2xl overflow-hidden bg-[#E7E9DC] border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
-      <Image src={p.image} alt={p.name} width={1400} height={1130} quality={90} className="w-full h-auto object-contain" sizes="(min-width: 768px) 600px, 100vw" />
+    <div className="relative aspect-video rounded-2xl overflow-hidden bg-black border border-[var(--border-default)]">
+      {play ? (
+        <iframe
+          src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+          title={title}
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowFullScreen
+          className="absolute inset-0 w-full h-full"
+        />
+      ) : (
+        <button onClick={() => setPlay(true)} className="group absolute inset-0 w-full h-full text-left" aria-label={title}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`} alt="" className="absolute inset-0 w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.02] transition-all duration-500" loading="lazy" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/10 to-transparent" />
+          <div className="absolute inset-0 flex items-center justify-center">
+            <span className="w-16 h-16 rounded-full flex items-center justify-center shadow-xl group-hover:scale-110 transition-transform" style={{ backgroundColor: CVENT_GREEN }}>
+              <Play className="w-6 h-6 text-[#0a0a0a] ml-1" fill="currentColor" />
+            </span>
+          </div>
+          <div className="absolute left-4 right-4 bottom-4 flex items-end justify-between gap-3">
+            <span className="text-white text-sm font-medium leading-snug drop-shadow">{title}</span>
+            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 whitespace-nowrap">Cvent · YouTube</span>
+          </div>
+        </button>
+      )}
+    </div>
+  );
+}
+
+function ProductVisual({ p, tx }: { p: CventProduct; tx: (x: L) => string }) {
+  return (
+    <div className="space-y-3">
+      {p.image && (
+        <div className="relative rounded-2xl overflow-hidden bg-[#E7E9DC] border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+          <Image src={p.image} alt={p.name} width={1400} height={1130} quality={90} className="w-full h-auto object-contain" sizes="(min-width: 768px) 600px, 100vw" />
+        </div>
+      )}
+      {p.video && <VideoPlayer id={p.video.id} title={tx(p.video.title)} />}
+      {p.links && p.links.length > 0 && (
+        <div className="flex flex-wrap gap-x-5 gap-y-1 px-1">
+          {p.links.map((l) => (
+            <a key={l.href} href={l.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors">
+              <ExternalLink className="w-3.5 h-3.5" /> {tx(l.label)}
+            </a>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
@@ -191,10 +239,10 @@ export function CventPageContent() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
               transition={{ duration: 0.7, ease: EASE }}
-              className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-default)] p-6 md:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center"
+              className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-default)] p-6 md:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-start"
             >
               <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <ProductVisual p={p} />
+                <ProductVisual p={p} tx={tx} />
               </div>
               <div className={i % 2 === 1 ? "md:order-1" : ""}>
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -242,7 +290,7 @@ export function CventPageContent() {
             </motion.article>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-[var(--text-muted)]">{sv ? "Bilder: Cvent." : "Images: Cvent."}</p>
+        <p className="mt-4 text-[12px] text-[var(--text-muted)]">{sv ? "Bilder och videor: Cvent." : "Images and videos: Cvent."}</p>
 
         {/* CventIQ + Top Responder */}
         <motion.div {...fadeUp} className="mt-12 grid md:grid-cols-2 gap-3">
