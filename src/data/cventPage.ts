@@ -103,6 +103,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "04",
     group: "multiplier",
     name: "RFP Showcase",
+    image: "/Images/cvent/rfp-showcase.webp",
     tagline: { sv: "Att se förfrågningarna ni missade.", en: "See the RFPs you missed." },
     description: {
       sv: "Ni ser förfrågningar som gick till konkurrenterna men inte till er, och kan ändå lägga ett bud.",
@@ -126,6 +127,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "05",
     group: "multiplier",
     name: "Promotions Hub",
+    image: "/Images/cvent/promotions-hub.webp",
     tagline: { sv: "Att lyfta fram era erbjudanden.", en: "Put your offers front and centre." },
     description: {
       sv: "Era erbjudanden samlade på Cvent, med länk direkt till er profil.",
@@ -281,6 +283,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "12",
     group: "standalone",
     name: "Passkey",
+    image: "/Images/cvent/passkey.webp",
     tagline: { sv: "Att fylla rummen.", en: "Fill the rooms." },
     description: {
       sv: "En bokningssida där konferensdeltagarna bokar sina rum själva, och där varje bokning kan bli värd mer.",
