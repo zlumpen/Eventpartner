@@ -29,7 +29,7 @@ function Label({ left, right }: { left: string; right?: string }) {
   return (
     <div className="flex justify-between items-center mb-8">
       <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)]">{left}</span>
-      {right && <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)]">{right}</span>}
+      {right && <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.15em] text-[var(--text-dim)] text-right">{right}</span>}
     </div>
   );
 }
@@ -68,8 +68,8 @@ export function CventPageContent() {
           </div>
 
           <h1 className="font-display text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-[var(--text-primary)] max-w-5xl">
-            {sv ? "Cvent-produkter. Alltid" : "Cvent products. Always"}<br />
-            {sv ? "samma pris som hos Cvent." : "the same price as Cvent."}<br />
+            {sv ? "Cvent-produkter. Alltid" : "Cvent products. Always"}<br className="hidden md:inline" />{" "}
+            {sv ? "samma pris som hos Cvent." : "the same price as Cvent."}<br className="hidden md:inline" />{" "}
             <span className="text-purple italic font-light">{sv ? "Plus ett lag som bokar mötena." : "Plus a team that books the meetings."}</span>
           </h1>
 
@@ -129,29 +129,39 @@ export function CventPageContent() {
         </motion.div>
 
         <motion.div {...fadeUp} className="mt-12 rounded-2xl border border-[var(--border-default)] bg-[var(--bg-card)] overflow-hidden">
-          <div className="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.6fr_1fr_1fr] text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-dim)] border-b border-[var(--border-default)]">
-            <div className="p-4 md:p-5">{sv ? "Cvent-produkter" : "Cvent products"}</div>
-            <div className="p-4 md:p-5 text-center">{sv ? "Styckvis via oss" : "Individually via us"}</div>
-            <div className="p-4 md:p-5 text-center" style={{ color: CVENT_GREEN }}>{sv ? "I våra paket" : "In our packages"}</div>
+          {/* header (desktop) */}
+          <div className="hidden md:grid grid-cols-[1.6fr_1fr_1fr] text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-dim)] border-b border-[var(--border-default)]">
+            <div className="p-5">{sv ? "Cvent-produkter" : "Cvent products"}</div>
+            <div className="p-5 text-center">{sv ? "Styckvis via oss" : "Individually via us"}</div>
+            <div className="p-5 text-center" style={{ color: CVENT_GREEN }}>{sv ? "I våra paket" : "In our packages"}</div>
           </div>
+          <div className="md:hidden p-4 text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-dim)] border-b border-[var(--border-default)]">{sv ? "Cvent-produkter" : "Cvent products"}</div>
           {COMPARE_CVENT.map((r) => (
-            <div key={r.label.sv} className="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.6fr_1fr_1fr] border-b border-[var(--border-subtle)] text-sm">
-              <div className="p-4 md:p-5 text-[var(--text-primary)]">{tx(r.label)}</div>
-              <div className="p-4 md:p-5 text-center text-[var(--text-secondary)]">{tx(r.direct)}</div>
-              <div className="p-4 md:p-5 text-center text-[var(--text-primary)] font-medium">{tx(r.pkg)}</div>
+            <div key={r.label.sv} className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr] border-b border-[var(--border-subtle)] text-sm">
+              <div className="col-span-2 md:col-span-1 px-4 pt-4 pb-2 md:p-5 text-[var(--text-primary)]">{tx(r.label)}</div>
+              <div className="px-4 pb-4 md:p-5 md:text-center text-[var(--text-secondary)]">
+                <span className="md:hidden block font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-dim)] mb-1">{sv ? "Styckvis via oss" : "Individually via us"}</span>
+                {tx(r.direct)}
+              </div>
+              <div className="px-4 pb-4 md:p-5 md:text-center text-[var(--text-primary)] font-medium">
+                <span className="md:hidden block font-mono text-[9px] uppercase tracking-[0.12em] mb-1" style={{ color: CVENT_GREEN }}>{sv ? "I våra paket" : "In our packages"}</span>
+                {tx(r.pkg)}
+              </div>
             </div>
           ))}
-          <div className="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.6fr_1fr_1fr] text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-dim)] border-b border-[var(--border-default)] bg-black/[0.02]">
-            <div className="p-4 md:p-5">{sv ? "Det här finns bara i våra paket" : "Only in our packages"}</div>
-            <div />
-            <div />
+          <div className="p-4 md:p-5 text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-dim)] border-b border-[var(--border-default)] bg-black/[0.02]">
+            {sv ? "Det här finns bara i våra paket" : "Only in our packages"}
           </div>
           {COMPARE_ONLY_US.map((r) => (
-            <div key={r.label.sv} className="grid grid-cols-[1fr_auto_auto] md:grid-cols-[1.6fr_1fr_1fr] border-b border-[var(--border-subtle)] last:border-b-0 text-sm">
-              <div className="p-4 md:p-5 text-[var(--text-primary)]">{tx(r.label)}</div>
-              <div className="p-4 md:p-5 text-center text-[var(--text-muted)]">{sv ? "Finns inte" : "Not available"}</div>
-              <div className="p-4 md:p-5 text-center font-medium inline-flex items-center justify-center gap-1.5 text-[var(--text-primary)]">
-                <Check className="w-4 h-4" style={{ color: CVENT_GREEN }} /> {tx(r.pkg)}
+            <div key={r.label.sv} className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr] border-b border-[var(--border-subtle)] last:border-b-0 text-sm">
+              <div className="col-span-2 md:col-span-1 px-4 pt-4 pb-2 md:p-5 text-[var(--text-primary)]">{tx(r.label)}</div>
+              <div className="px-4 pb-4 md:p-5 md:text-center text-[var(--text-muted)]">
+                <span className="md:hidden block font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-dim)] mb-1">{sv ? "Styckvis via oss" : "Individually via us"}</span>
+                {sv ? "Finns inte" : "Not available"}
+              </div>
+              <div className="px-4 pb-4 md:p-5 md:text-center font-medium text-[var(--text-primary)]">
+                <span className="md:hidden block font-mono text-[9px] uppercase tracking-[0.12em] mb-1" style={{ color: CVENT_GREEN }}>{sv ? "I våra paket" : "In our packages"}</span>
+                <span className="inline-flex items-center gap-1.5"><Check className="w-4 h-4" style={{ color: CVENT_GREEN }} /> {tx(r.pkg)}</span>
               </div>
             </div>
           ))}
@@ -269,7 +279,7 @@ export function CventPageContent() {
           <motion.div {...fadeUp}>
             <div className="flex justify-between items-center mb-8">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "VÅRA PAKET" : "OUR PACKAGES"}</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "VÄLJ HUR MYCKET AV OSS NI VILL HA" : "CHOOSE HOW MUCH OF US YOU WANT"}</span>
+              <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "VÄLJ HUR MYCKET AV OSS NI VILL HA" : "CHOOSE HOW MUCH OF US YOU WANT"}</span>
             </div>
             <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white max-w-4xl">
               {sv ? "Fyra paket. Cvent-produkterna till listpris – och oss på köpet." : "Four packages. Cvent products at list price – and us included."}
@@ -328,7 +338,7 @@ export function CventPageContent() {
           <motion.div {...fadeUp} className="mt-20">
             <div className="flex justify-between items-center mb-8">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "TVÅ SÄTT ATT BETALA" : "TWO WAYS TO PAY"}</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "NI VÄLJER" : "YOUR CHOICE"}</span>
+              <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "NI VÄLJER" : "YOUR CHOICE"}</span>
             </div>
             <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white max-w-4xl">
               {sv ? "Betala paketet i förskott – eller betala bara för det vi levererar." : "Pay for the package upfront – or pay only for what we deliver."}
