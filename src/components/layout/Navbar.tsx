@@ -50,8 +50,7 @@ export function Navbar({ cms }: { cms?: NavCMS }) {
     { label: t('vip'), href: "/vip" },
     { label: t('customize'), href: "/customize" },
     { label: t('venues'), href: `/${navLocale}/venues`, plain: true },
-    // Cvent tab hidden until copy/design is approved — re-enable by uncommenting:
-    // { label: "Cvent", href: "/cvent", logo: "/Images/logos/cvent-green.png" },
+    { label: "Cvent", href: "/cvent", logo: "/Images/logos/cvent-green.png" },
     { label: t('shop'), href: "/shop" },
     { label: t('about'), href: "/about" },
     { label: t('leadership'), href: "/leadership" },

@@ -24,6 +24,7 @@ const FOOTER_LINKS = {
     title: "Services",
     links: [
       { label: "VIP", href: "/vip" },
+      { label: "Cvent for venues", href: "/cvent" },
       { label: "Webshop", href: "/shop" },
       { label: "AI Assistant", href: "/ai-assistant" },
     ],
@@ -51,6 +52,7 @@ const FOOTER_LINKS_SV: typeof FOOTER_LINKS = {
     title: "Tjänster",
     links: [
       { label: "VIP", href: "/vip" },
+      { label: "Cvent för anläggningar", href: "/cvent" },
       { label: "Webshop", href: "/shop" },
       { label: "AI-assistent", href: "/ai-assistant" },
     ],

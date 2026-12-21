@@ -12,6 +12,7 @@ const STATIC_PATHS = [
   "",
   "/shop",
   "/vip",
+  "/cvent",
   "/customize",
   "/faq",
   "/about",
