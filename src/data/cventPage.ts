@@ -440,13 +440,13 @@ export const COMPARE_CVENT: { label: L; direct: L; pkg: L }[] = [
   { label: { sv: "Top Responder-märkningen på Cvent", en: "Top Responder badge on Cvent" }, direct: { sv: "Går att nå", en: "Achievable" }, pkg: { sv: "Garanteras*", en: "Guaranteed*" } },
 ];
 
-export const COMPARE_ONLY_US: { label: L; pkg: L }[] = [
+export const COMPARE_ONLY_US: { label: L; pkg: L; href?: string }[] = [
   { label: { sv: "3x-garanti på förfrågningsvärde", en: "3x guarantee on RFP value" }, pkg: { sv: "I paketen", en: "In the packages" } },
   { label: { sv: "Bokade möten med eventköpare varje månad – garanterat", en: "Booked meetings with event buyers every month – guaranteed" }, pkg: { sv: "I paketen", en: "In the packages" } },
   { label: { sv: "Top Responder-garanti: vi jobbar tills ni når märkningen", en: "Top Responder guarantee: we work until you reach the badge" }, pkg: { sv: "I paketen", en: "In the packages" } },
   { label: { sv: "Top Responder-guide, svarsmallar och bevakning", en: "Top Responder guide, response templates and monitoring" }, pkg: { sv: "I paketen", en: "In the packages" } },
   { label: { sv: "LinkedIn-outreach till de största eventköparna", en: "LinkedIn outreach to the largest event buyers" }, pkg: { sv: "I paketen", en: "In the packages" } },
-  { label: { sv: "Videokort med LinkedIn-, mejl- och telefonkampanj", en: "Video cards with LinkedIn, email and phone campaign" }, pkg: { sv: "Premium, Imperium", en: "Premium, Imperium" } },
+  { label: { sv: "Videokort med LinkedIn-, mejl- och telefonkampanj", en: "Video cards with LinkedIn, email and phone campaign" }, pkg: { sv: "Premium, Imperium", en: "Premium, Imperium" }, href: "/shop#videokort" },
   { label: { sv: "Nyhetsbrev och LinkedIn-inlägg till 40 000+ kontakter", en: "Newsletters and LinkedIn posts to 40,000+ contacts" }, pkg: { sv: "I paketen", en: "In the packages" } },
   { label: { sv: "Strategi, workshoppar och svensk support hos oss", en: "Strategy, workshops and Swedish support from us" }, pkg: { sv: "I paketen", en: "In the packages" } },
 ];
@@ -461,9 +461,9 @@ export const ADDONS_CVENT: { label: L; price: L }[] = [
   { label: { sv: "Passkey, per rumsbokning", en: "Passkey, per room booking" }, price: { sv: "från ca 20 kr", en: "from approx. SEK 20" } },
 ];
 
-export const ADDONS_EP: { label: L; price: L }[] = [
+export const ADDONS_EP: { label: L; price: L; href?: string }[] = [
   { label: { sv: "Extra LinkedIn-konto, minst 12 möten", en: "Extra LinkedIn account, min. 12 meetings" }, price: { sv: "12 000 / mån", en: "12,000 / month" } },
-  { label: { sv: "50 videokort med kampanj", en: "50 video cards with campaign" }, price: { sv: "ca 231 000", en: "approx. 231,000" } },
+  { label: { sv: "50 videokort med kampanj", en: "50 video cards with campaign" }, price: { sv: "ca 231 000", en: "approx. 231,000" }, href: "/shop#videokort" },
   { label: { sv: "Workshop på plats, halvdag", en: "On-site workshop, half day" }, price: { sv: "25 000 + resa", en: "25,000 + travel" } },
   { label: { sv: "Digital workshop", en: "Digital workshop" }, price: { sv: "9 000", en: "9,000" } },
   { label: { sv: "Extra nyhetsbrev", en: "Extra newsletter" }, price: { sv: "10 000 st", en: "10,000 each" } },

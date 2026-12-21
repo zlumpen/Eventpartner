@@ -201,7 +201,11 @@ export function CventPageContent() {
           </div>
           {COMPARE_ONLY_US.map((r) => (
             <div key={r.label.sv} className="grid grid-cols-2 md:grid-cols-[1.6fr_1fr_1fr] border-b border-[var(--border-subtle)] last:border-b-0 text-sm">
-              <div className="col-span-2 md:col-span-1 px-4 pt-4 pb-2 md:p-5 text-[var(--text-primary)]">{tx(r.label)}</div>
+              <div className="col-span-2 md:col-span-1 px-4 pt-4 pb-2 md:p-5 text-[var(--text-primary)]">
+                {r.href ? (
+                  <a href={`/${locale}${r.href}`} className="underline decoration-[var(--border-default)] underline-offset-4 hover:decoration-[var(--text-primary)] transition-colors">{tx(r.label)}</a>
+                ) : tx(r.label)}
+              </div>
               <div className="px-4 pb-4 md:p-5 md:text-center text-[var(--text-muted)]">
                 <span className="md:hidden block font-mono text-[9px] uppercase tracking-[0.12em] text-[var(--text-dim)] mb-1">{sv ? "Styckvis via oss" : "Individually via us"}</span>
                 {sv ? "Finns inte" : "Not available"}
@@ -388,7 +392,7 @@ export function CventPageContent() {
               <span className="hidden md:inline font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "NI VÄLJER" : "YOUR CHOICE"}</span>
             </div>
             <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white max-w-4xl">
-              {sv ? "Betala paketet i förskott – eller betala bara för det vi levererar." : "Pay for the package upfront – or pay only for what we deliver."}
+              {sv ? "Betala i förskott utan provision – eller as you go med provision på det vi förmedlar." : "Pay upfront with zero commission – or pay as you go with commission on what we bring in."}
             </h2>
             <div className="mt-10 grid md:grid-cols-2 gap-3">
               <div className="rounded-2xl p-7 md:p-9 border border-white/20 bg-white/[0.06]">
@@ -413,16 +417,16 @@ export function CventPageContent() {
                   <Percent className="w-4 h-4 text-tiffany" />
                   <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-tiffany">{sv ? "Alternativ 2 · Provision" : "Option 2 · Commission"}</span>
                 </div>
-                <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-white">{sv ? "Betala bara för det vi levererar." : "Pay only for what we deliver."}</h3>
+                <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-white">{sv ? "Betala as you go. Provision i stället för förskott." : "Pay as you go. Commission instead of upfront."}</h3>
                 <p className="mt-4 text-white/60 text-[15px] leading-relaxed">
                   {sv
-                    ? "Vill ni hellre dela risken med oss? Då tar vi enbart provision på de affärer vi levererar – förfrågningar och möten som kommer via vårt arbete. Inget resultat, ingen provision. Cvent-produkterna betalas fortfarande till listpris, men vår del av paketet betalar sig självt."
-                    : "Prefer to share the risk with us? Then we only take a commission on the business we deliver – RFPs and meetings that come through our work. No results, no commission. The Cvent products are still paid at list price, but our part of the package pays for itself."}
+                    ? "Vill ni ha ett mindre insteg? Cvent-produkterna betalar ni precis som vanligt – till Cvents listpris, utan påslag. Men vår del av paketet betalar ni inte i förskott. I stället tar vi provision på de affärer vi förmedlar: förfrågningar och möten som kommer via vårt arbete. Kommer det inget, kostar vi inget. Ni betalar i takt med att affärerna kommer in."
+                    : "Want a smaller first step? You pay for the Cvent products just as usual – at Cvent's list price, with no markup. But you don't pay our part of the package upfront. Instead, we take a commission on the business we bring you: RFPs and meetings that come through our work. If nothing comes in, we cost nothing. You pay as the business arrives."}
                 </p>
                 <ul className="mt-6 space-y-2 text-[14px] text-white/75">
-                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Provision enbart på affärer vi kan visa att vi levererat" : "Commission only on business we can show we delivered"}</li>
-                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Lägre tröskel att komma igång" : "Lower threshold to get started"}</li>
-                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Vi tjänar bara pengar när ni gör det" : "We only make money when you do"}</li>
+                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Cvent-produkterna till listpris, utan påslag – som alltid" : "Cvent products at list price, no markup – as always"}</li>
+                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Ingen förskottsavgift för vår del av paketet" : "No upfront fee for our part of the package"}</li>
+                  <li className="flex gap-2"><Check className="w-4 h-4 mt-0.5 shrink-0 text-tiffany" />{sv ? "Provision enbart på affärer vi förmedlar – betala as you go" : "Commission only on business we bring in – pay as you go"}</li>
                 </ul>
               </div>
             </div>
@@ -538,7 +542,13 @@ export function CventPageContent() {
               <div className="px-6 py-4 font-mono text-[10px] uppercase tracking-[0.12em] border-b border-[var(--border-default)]" style={{ color: grp.color === CVENT_GREEN ? "#0a9a48" : "#3fa8a0" }}>{grp.title}</div>
               {grp.rows.map((r) => (
                 <div key={r.label.sv} className="flex justify-between gap-6 px-6 py-4 border-b border-[var(--border-subtle)] last:border-b-0 text-[15px]">
-                  <span className="text-[var(--text-primary)]">{tx(r.label)}</span>
+                  {"href" in r && r.href ? (
+                    <a href={`/${locale}${r.href}`} className="inline-flex items-center gap-1.5 text-[var(--text-primary)] underline decoration-[var(--border-default)] underline-offset-4 hover:decoration-[var(--text-primary)] transition-colors">
+                      {tx(r.label)} <ArrowRight className="w-3.5 h-3.5 text-[var(--text-dim)]" />
+                    </a>
+                  ) : (
+                    <span className="text-[var(--text-primary)]">{tx(r.label)}</span>
+                  )}
                 </div>
               ))}
             </motion.div>

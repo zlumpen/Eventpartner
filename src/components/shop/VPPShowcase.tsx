@@ -625,7 +625,7 @@ export function VPPShowcase() {
   return (
     <>
       {/* Product Grid */}
-      <section className="relative max-w-[1200px] mx-auto px-6 md:px-10 mb-24 md:mb-36">
+      <section id="videokort" className="relative max-w-[1200px] mx-auto px-6 md:px-10 mb-24 md:mb-36 scroll-mt-28">
         <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }} transition={{ duration: 0.7, ease: EASE }} className="mb-10">
           <div className="flex items-center gap-4 mb-3">
             <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-tiffany">{t('sectionLabel')}</span>
