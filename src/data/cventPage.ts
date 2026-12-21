@@ -16,6 +16,10 @@ export interface CventProduct {
   nameEn?: string;
   /** Screenshot in /public/Images/cvent; products without one get an illustration */
   image?: string;
+  /** Main YouTube video (Cvent's channel) shown as a click-to-play player */
+  video?: { id: string; title: L };
+  /** Secondary links: customer case, live demo */
+  links?: { href: string; label: L }[];
   tagline: L;
   description: L;
   example: L;
@@ -37,6 +41,8 @@ export const PRODUCTS: CventProduct[] = [
     num: "01",
     group: "standalone",
     name: "Diamond Listing",
+    video: { id: "pJ-9bCyGtzM", title: { sv: "Så fungerar Cvent Supplier Network", en: "How the Cvent Supplier Network works" } },
+    links: [{ href: "https://www.youtube.com/watch?v=_x33NoNvd5A", label: { sv: "Så hittar planerare lokaler på Cvent", en: "How planners find venues on Cvent" } }],
     image: "/Images/cvent/diamond-listing.webp",
     tagline: { sv: "Att synas först.", en: "Be seen first." },
     description: {
@@ -59,6 +65,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "02",
     group: "multiplier",
     name: "Diamond Plus",
+    video: { id: "Q9Vz7YdBipM", title: { sv: "Kundcase: Turning Stone Resort & Casino", en: "Customer story: Turning Stone Resort & Casino" } },
     image: "/Images/cvent/diamond-plus.webp",
     tagline: { sv: "Att sticka ut i sökningen.", en: "Stand out in the results." },
     description: {
@@ -81,6 +88,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "03",
     group: "multiplier",
     name: "Suggested Ads",
+    video: { id: "UI_26rhd29c", title: { sv: "Cvent Supplier Network i praktiken", en: "Cvent Supplier Network in practice" } },
     image: "/Images/cvent/suggested-ads.webp",
     tagline: { sv: "Att synas hos konkurrenten.", en: "Be seen on your competitor's page." },
     description: {
@@ -103,6 +111,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "04",
     group: "multiplier",
     name: "RFP Showcase",
+    video: { id: "c0nKHPGy6zg", title: { sv: "Kundcase: Planner Navigator & RFP Showcase", en: "Customer story: Planner Navigator & RFP Showcase" } },
     image: "/Images/cvent/rfp-showcase.webp",
     tagline: { sv: "Att se förfrågningarna ni missade.", en: "See the RFPs you missed." },
     description: {
@@ -172,6 +181,8 @@ export const PRODUCTS: CventProduct[] = [
     num: "07",
     group: "visualization",
     name: "3D-visning",
+    video: { id: "yN6qSipSVwM", title: { sv: "Cvent fotorealistisk 3D", en: "Cvent photo-realistic 3D" } },
+    links: [{ href: "https://pr3d.socialtables.com/room/197054", label: { sv: "Gå runt i en 3D-lokal live", en: "Walk through a 3D venue live" } }],
     image: "/Images/cvent/3d.webp",
     nameEn: "3D Tour",
     tagline: { sv: "Att visa lokalen utan resa.", en: "Show the venue without the trip." },
@@ -195,6 +206,8 @@ export const PRODUCTS: CventProduct[] = [
     num: "08",
     group: "visualization",
     name: "Interaktiva planlösningar",
+    video: { id: "sB1bgtQLsIE", title: { sv: "Så ritar planeraren upp eventet", en: "How the planner designs the event space" } },
+    links: [{ href: "https://www.youtube.com/watch?v=q9FpTWkIhh4", label: { sv: "Cvent 3D Diagramming", en: "Cvent 3D Diagramming" } }],
     image: "/Images/cvent/floor-plans.webp",
     nameEn: "Interactive Floor Plans",
     tagline: { sv: "Planeraren ritar själv.", en: "The planner draws it herself." },
@@ -218,6 +231,8 @@ export const PRODUCTS: CventProduct[] = [
     num: "09",
     group: "intel",
     name: "Planner Navigator",
+    video: { id: "LIhroDgzBxk", title: { sv: "Cvent Planner Navigator", en: "Cvent Planner Navigator" } },
+    links: [{ href: "https://www.youtube.com/watch?v=g2yaumM6pNI", label: { sv: "Kundcase: Planner Navigator", en: "Customer story: Planner Navigator" } }],
     image: "/Images/cvent/planner-navigator.webp",
     tagline: { sv: "Att hitta planerarna själva.", en: "Find the planners yourself." },
     description: {
@@ -240,6 +255,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "10",
     group: "intel",
     name: "Response Assistant",
+    video: { id: "Ca6CDWgGxRo", title: { sv: "Cvent Response Automation", en: "Cvent Response Automation" } },
     image: "/Images/cvent/response-assistant.webp",
     tagline: { sv: "Att svara först.", en: "Respond first." },
     description: {
@@ -261,6 +277,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "11",
     group: "intel",
     name: "Business Intelligence",
+    video: { id: "o8ZgOH0aTSs", title: { sv: "Kundcase: CSN Business Intelligence", en: "Customer story: CSN Business Intelligence" } },
     image: "/Images/cvent/business-intelligence.webp",
     tagline: { sv: "Att se var ni står.", en: "See where you stand." },
     description: {
@@ -283,6 +300,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "12",
     group: "standalone",
     name: "Passkey",
+    video: { id: "UkywjMrhVXU", title: { sv: "Cvent Passkey", en: "Cvent Passkey" } },
     image: "/Images/cvent/passkey.webp",
     tagline: { sv: "Att fylla rummen.", en: "Fill the rooms." },
     description: {
