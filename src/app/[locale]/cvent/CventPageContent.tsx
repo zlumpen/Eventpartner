@@ -117,13 +117,12 @@ export function CventPageContent() {
 
           <h1 className="font-display text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-[var(--text-primary)] max-w-5xl">
             {sv ? "Cvent-produkter. Alltid" : "Cvent products. Always"}<br className="hidden md:inline" />{" "}
-            {sv ? "samma pris som hos Cvent." : "the same price as Cvent."}<br className="hidden md:inline" />{" "}
-            <span className="text-purple italic font-light">{sv ? "Plus ett lag som bokar mötena." : "Plus a team that books the meetings."}</span>
+            {sv ? "samma pris som hos Cvent." : "the same price as Cvent."}
           </h1>
 
           <p className="mt-10 text-[var(--text-secondary)] text-lg md:text-xl leading-relaxed max-w-3xl">
             {sv
-              ? "Vi är officiell Cvent-partner i Skandinavien. Varje Cvent-produkt kostar exakt lika mycket via oss som direkt hos Cvent – alltid. Skillnaden är vad ni får utöver plattformen: ett team som sitter i ert lag, AI-drivna säljagenter som bokar möten med eventköpare varje månad, svensk support, och garantier som Cvent inte lämnar."
+              ? "Vi är officiell Cvent-partner i Skandinavien. Varje Cvent-produkt kostar exakt lika mycket via oss som direkt hos Cvent – alltid. Skillnaden är vad ni får utöver plattformen: ett team på er sida, AI-drivna säljagenter som bokar möten med eventköpare varje månad, svensk support, och garantier som Cvent inte lämnar."
               : "We are an official Cvent partner in Scandinavia. Every Cvent product costs exactly the same through us as directly from Cvent – always. The difference is what you get beyond the platform: a team on your side, AI-driven sales agents that book meetings with event buyers every month, local support, and guarantees Cvent doesn't offer."}
           </p>
 
