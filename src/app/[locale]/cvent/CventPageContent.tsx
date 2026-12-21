@@ -247,7 +247,7 @@ export function CventPageContent() {
               <Sparkles className="w-4 h-4" style={{ color: CVENT_GREEN }} />
               <span className="font-mono text-[10px] uppercase tracking-[0.12em]" style={{ color: CVENT_GREEN }}>CventIQ · {sv ? "AI i plattformen" : "AI in the platform"}</span>
             </div>
-            <h3 className="font-display text-2xl font-medium tracking-tight">{sv ? "AI som gör jobbet åt er." : "AI that does the work for you."}</h3>
+            <h3 className="font-display text-2xl font-medium tracking-tight text-white">{sv ? "AI som gör jobbet åt er." : "AI that does the work for you."}</h3>
             <p className="mt-3 text-white/60 text-[15px] leading-relaxed">
               {sv
                 ? "Cvent har AI inbyggt i plattformen och kallar den CventIQ. Ni köper den inte separat – ni möter den i verktygen som ingår i ert paket: planeraren söker med egna ord, Response Assistant fyller i svaren åt er, Planner Navigator föreslår vem ni ska kontakta, och 3D-salen möbleras på sekunder."
@@ -524,7 +524,7 @@ export function CventPageContent() {
           <div className="relative grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-end">
             <div>
               <Image src="/Images/logos/cvent-green.png" alt="Cvent" width={96} height={22} className="h-[20px] w-auto mb-8" />
-              <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05]">
+              <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white">
                 {sv ? "Nästa steg: välj paket, signera, kom igång." : "Next step: pick a package, sign, get started."}
               </h2>
               <p className="mt-5 text-white/60 text-lg leading-relaxed max-w-xl">
