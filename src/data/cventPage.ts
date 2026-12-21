@@ -136,6 +136,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "05",
     group: "multiplier",
     name: "Promotions Hub",
+    video: { id: "3WxI5hYE_PI", title: { sv: "Kundcase: annonsering på Cvent ger nya affärer", en: "Customer story: CSN Advertising attracts new business" } },
     image: "/Images/cvent/promotions-hub.webp",
     tagline: { sv: "Att lyfta fram era erbjudanden.", en: "Put your offers front and centre." },
     description: {
@@ -159,6 +160,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "06",
     group: "standalone",
     name: "Retargeting & Display",
+    video: { id: "jFdP-4nPjKw", title: { sv: "Kundcase: ”Vårt skyltfönster som alltid är öppet”", en: "Customer story: “Our shop window that is always open”" } },
     image: "/Images/cvent/retargeting.webp",
     tagline: { sv: "Att följa med planeraren.", en: "Follow the planner." },
     description: {
