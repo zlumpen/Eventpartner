@@ -357,7 +357,7 @@ export function Navbar({ cms }: { cms?: NavCMS }) {
                 className="font-display text-2xl text-white/60 hover:text-white transition-colors py-2"
               >
                 {link.logo ? (
-                  <Image src={link.logo} alt={link.label} width={104} height={24} className="h-[24px] w-auto" />
+                  <Image src={link.logo} alt={link.label} width={74} height={17} className="h-[17px] w-auto my-[7px]" />
                 ) : link.label}
               </motion.a>
             ))}
