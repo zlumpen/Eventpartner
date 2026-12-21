@@ -34,6 +34,8 @@ interface NavLink {
   hasDropdown?: boolean;
   /** Plain link (the venues pages are pre-rendered files: public/venues-<lang>.html) */
   plain?: boolean;
+  /** Render a logo image instead of the text label (Cvent wordmark) */
+  logo?: string;
 }
 
 interface NavCMS {
@@ -48,6 +50,7 @@ export function Navbar({ cms }: { cms?: NavCMS }) {
     { label: t('vip'), href: "/vip" },
     { label: t('customize'), href: "/customize" },
     { label: t('venues'), href: `/${navLocale}/venues`, plain: true },
+    { label: "Cvent", href: "/cvent", logo: "/Images/logos/cvent-green.png" },
     { label: t('shop'), href: "/shop" },
     { label: t('about'), href: "/about" },
     { label: t('leadership'), href: "/leadership" },
@@ -186,7 +189,9 @@ export function Navbar({ cms }: { cms?: NavCMS }) {
                       ${textColor} ${textHover}
                     `}
                   >
-                    {link.label}
+                    {link.logo ? (
+                      <Image src={link.logo} alt={link.label} width={56} height={13} className="h-[13px] w-auto" />
+                    ) : link.label}
                     {link.hasDropdown && (
                       <ChevronDown
                         className={`w-3 h-3 transition-transform duration-200 ${
@@ -351,7 +356,9 @@ export function Navbar({ cms }: { cms?: NavCMS }) {
                 transition={{ delay: 0.05 * i, duration: 0.4 }}
                 className="font-display text-2xl text-white/60 hover:text-white transition-colors py-2"
               >
-                {link.label}
+                {link.logo ? (
+                  <Image src={link.logo} alt={link.label} width={104} height={24} className="h-[24px] w-auto" />
+                ) : link.label}
               </motion.a>
             ))}
 
