@@ -10,7 +10,8 @@ import { pageMetadata } from "@/lib/seo";
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params;
   const sv = locale === "sv";
-  return pageMetadata({ locale, path: "/cvent",
+  // noindex until copy/design is approved
+  return pageMetadata({ locale, path: "/cvent", noindex: true,
     title: sv ? "Cvent via EventPartner — alla produkter, samma pris, plus bokade möten" : "Cvent via EventPartner — every product, same price, plus booked meetings",
     description: sv
       ? "Officiell Cvent-partner i Skandinavien. Alla Cvent-produkter till Cvents listpris – och paket där vi bokar möten med eventköpare, driver er LinkedIn-outreach och garanterar resultatet. Betala i förskott utan provision, eller enbart provision på det vi levererar."
