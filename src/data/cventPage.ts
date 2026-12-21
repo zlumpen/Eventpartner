@@ -12,6 +12,8 @@ export interface CventProduct {
   num: string;
   group: CventGroup;
   name: string;
+  /** English product name when it differs from the Swedish one */
+  nameEn?: string;
   tagline: L;
   description: L;
   example: L;
@@ -162,6 +164,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "07",
     group: "visualization",
     name: "3D-visning",
+    nameEn: "3D Tour",
     tagline: { sv: "Att visa lokalen utan resa.", en: "Show the venue without the trip." },
     description: {
       sv: "En digital rundtur i era lokaler, där planeraren går runt och möblerar själv.",
@@ -183,6 +186,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "08",
     group: "visualization",
     name: "Interaktiva planlösningar",
+    nameEn: "Interactive Floor Plans",
     tagline: { sv: "Planeraren ritar själv.", en: "The planner draws it herself." },
     description: {
       sv: "Ett ritverktyg där planeraren ställer upp bord och stolar i era lokaler, med en AI-assistent som hjälper till.",

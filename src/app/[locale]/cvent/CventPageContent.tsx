@@ -192,7 +192,7 @@ export function CventPageContent() {
                         )}
                       </div>
                       <h3 className="font-display text-xl md:text-2xl font-medium tracking-tight text-[var(--text-primary)]">
-                        {p.name}. <span className="text-purple">{tx(p.tagline)}</span>
+                        {!sv && p.nameEn ? p.nameEn : p.name}. <span className="text-purple">{tx(p.tagline)}</span>
                       </h3>
                       <p className="mt-2 text-[var(--text-secondary)] text-[15px] leading-relaxed">{tx(p.description)}</p>
                     </div>
