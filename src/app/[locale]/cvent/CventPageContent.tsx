@@ -1,19 +1,18 @@
 "use client";
 
-import { useState } from "react";
 import Image from "next/image";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import {
-  ArrowRight, Check, ChevronDown, Sparkles, Mail, Handshake, Wallet, Percent,
+  ArrowRight, Check, Sparkles, Mail, Handshake, Wallet, Percent,
   Target, BadgeCheck, Clock, ShieldCheck,
 } from "lucide-react";
 import { openBookingPicker } from "@/components/booking/BookingModal";
 import { DarkZone } from "@/components/ui/DarkZone";
 import {
-  PRODUCTS, GROUP_LABEL, PACKAGES, CITIES, COMPARE_CVENT, COMPARE_ONLY_US,
+  PRODUCTS, GROUP_LABEL, PACKAGES, COMPARE_CVENT, COMPARE_ONLY_US,
   ADDONS_CVENT, ADDONS_EP, TIMELINE, CONTACTS,
-  type L, type CityId,
+  type L, type CventProduct,
 } from "@/data/cventPage";
 
 const EASE = [0.16, 1, 0.3, 1] as const;
@@ -35,8 +34,99 @@ function Label({ left, right }: { left: string; right?: string }) {
   );
 }
 
-function fmt(n: number) {
-  return n.toLocaleString("sv-SE").replace(/\u00a0/g, " ");
+/* ── Simple UI illustrations for products without a Cvent screenshot ── */
+function Frame({ children, label }: { children: React.ReactNode; label: string }) {
+  return (
+    <svg viewBox="0 0 640 400" className="w-full h-auto" role="img" aria-label={label}>
+      <rect width="640" height="400" rx="18" fill="#F7F7F8" />
+      <rect x="0" y="0" width="640" height="34" rx="18" fill="#ECECEE" />
+      <rect x="0" y="17" width="640" height="17" fill="#ECECEE" />
+      <circle cx="22" cy="17" r="5" fill="#D5D5D9" /><circle cx="40" cy="17" r="5" fill="#D5D5D9" /><circle cx="58" cy="17" r="5" fill="#D5D5D9" />
+      {children}
+    </svg>
+  );
+}
+
+function RfpShowcaseIllustration({ sv }: { sv: boolean }) {
+  const rows = sv
+    ? [["Konferens · 120 pers · 2 dagar", "Skickad till 3 hotell", "Lägg bud"], ["Kickoff · 60 pers · 1 dag", "Skickad till 4 hotell", "Lägg bud"], ["Styrelsemöte · 18 pers", "Skickad till 2 hotell", "Lägg bud"]]
+    : [["Conference · 120 ppl · 2 days", "Sent to 3 hotels", "Bid"], ["Kick-off · 60 ppl · 1 day", "Sent to 4 hotels", "Bid"], ["Board meeting · 18 ppl", "Sent to 2 hotels", "Bid"]];
+  return (
+    <Frame label="RFP Showcase">
+      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">{sv ? "FÖRFRÅGNINGAR I ER STAD" : "RFPS IN YOUR CITY"}</text>
+      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Ni fick inte förfrågan – men ni ser den." : "You didn't get the RFP – but you can see it."}</text>
+      {rows.map((r, i) => (
+        <g key={i} transform={`translate(32 ${132 + i * 76})`}>
+          <rect width="576" height="60" rx="10" fill="#fff" stroke="#E5E5EA" />
+          <rect x="16" y="20" width="20" height="20" rx="5" fill="#EEF2FF" /><path d="M21 30l4 4 7-8" stroke="#7851A9" strokeWidth="2.2" fill="none" />
+          <text x="50" y="27" fontSize="14" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{r[0]}</text>
+          <text x="50" y="46" fontSize="12" fontFamily="Inter, sans-serif" fill="#777">{r[1]} · {sv ? "inte till er" : "not to you"}</text>
+          <rect x="476" y="15" width="84" height="30" rx="15" fill="#00EB6A" />
+          <text x="518" y="35" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif" fill="#0a0a0a" textAnchor="middle">{r[2]}</text>
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+function PromotionsHubIllustration({ sv }: { sv: boolean }) {
+  const cards = sv
+    ? [["Höstkonferens", "Bo 2 nätter, betala 1", "Sep–Nov"], ["Julbord & möte", "Mötesrum ingår", "Dec"], ["Vårkickoff", "15 % på dagkonferens", "Mar–Apr"]]
+    : [["Autumn conference", "Stay 2 nights, pay 1", "Sep–Nov"], ["Christmas & meeting", "Meeting room included", "Dec"], ["Spring kick-off", "15% off day conference", "Mar–Apr"]];
+  return (
+    <Frame label="Promotions Hub">
+      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">PROMOTIONS HUB</text>
+      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Era erbjudanden – samlade på Cvent." : "Your offers – collected on Cvent."}</text>
+      {cards.map((c, i) => (
+        <g key={i} transform={`translate(${32 + i * 194} 130)`}>
+          <rect width="182" height="230" rx="12" fill="#fff" stroke="#E5E5EA" />
+          <rect x="0" y="0" width="182" height="96" rx="12" fill={["#CDEFEA", "#E4DAF3", "#D9F5E5"][i]} />
+          <rect x="0" y="60" width="182" height="36" fill={["#CDEFEA", "#E4DAF3", "#D9F5E5"][i]} />
+          <rect x="14" y="14" width="72" height="22" rx="11" fill="#111" /><text x="50" y="29" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{c[2]}</text>
+          <text x="14" y="128" fontSize="15" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{c[0]}</text>
+          <text x="14" y="150" fontSize="12" fontFamily="Inter, sans-serif" fill="#777">{c[1]}</text>
+          <rect x="14" y="180" width="110" height="30" rx="15" fill="#7851A9" /><text x="69" y="200" fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{sv ? "Till profilen →" : "To profile →"}</text>
+        </g>
+      ))}
+    </Frame>
+  );
+}
+
+function PasskeyIllustration({ sv }: { sv: boolean }) {
+  return (
+    <Frame label="Passkey">
+      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">{sv ? "ER BOKNINGSSIDA · NORDIC SUMMIT 2027" : "YOUR BOOKING PAGE · NORDIC SUMMIT 2027"}</text>
+      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Deltagarna bokar rummen själva." : "Attendees book their own rooms."}</text>
+      <rect x="32" y="128" width="360" height="232" rx="12" fill="#fff" stroke="#E5E5EA" />
+      {(sv ? ["Standardrum · 2 nätter", "+ Extra natt", "+ Uppgradering till svit", "+ Spa-paket"] : ["Standard room · 2 nights", "+ Extra night", "+ Upgrade to suite", "+ Spa package"]).map((t, i) => (
+        <g key={i} transform={`translate(48 ${150 + i * 44})`}>
+          <rect width="20" height="20" rx="5" fill={i === 0 ? "#111" : "#00EB6A"} /><path d="M5 10l4 4 7-8" stroke="#fff" strokeWidth="2.2" fill="none" />
+          <text x="32" y="15" fontSize="14" fontWeight={i === 0 ? 600 : 400} fontFamily="Inter, sans-serif" fill="#111">{t}</text>
+        </g>
+      ))}
+      <rect x="48" y="320" width="328" height="30" rx="15" fill="#111" /><text x="212" y="340" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{sv ? "Boka rum" : "Book room"}</text>
+      <rect x="412" y="128" width="196" height="232" rx="12" fill="#0f1a14" />
+      <text x="430" y="160" fontSize="11" fontFamily="JetBrains Mono, monospace" fill="#00EB6A" letterSpacing="2">{sv ? "RUMSLISTA" : "ROOMING LIST"}</text>
+      {[0, 1, 2, 3, 4].map((i) => (
+        <g key={i} transform={`translate(430 ${178 + i * 30})`}>
+          <rect width="160" height="20" rx="6" fill="#1c2a22" /><rect x="8" y="6" width={70 + i * 9} height="8" rx="4" fill="#3b5244" /><rect x="128" y="6" width="24" height="8" rx="4" fill="#00EB6A" />
+        </g>
+      ))}
+      <text x="430" y="345" fontSize="12" fontFamily="Inter, sans-serif" fill="#9fb3a8">{sv ? "Fylls i automatiskt" : "Filled in automatically"}</text>
+    </Frame>
+  );
+}
+
+function ProductVisual({ p, sv }: { p: CventProduct; sv: boolean }) {
+  if (p.image) {
+    return (
+      <div className="relative rounded-2xl overflow-hidden bg-[#0f1218] border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.10)]">
+        <Image src={p.image} alt={p.name} width={1280} height={900} className="w-full h-auto object-contain" sizes="(min-width: 768px) 50vw, 100vw" />
+      </div>
+    );
+  }
+  const el = p.name === "RFP Showcase" ? <RfpShowcaseIllustration sv={sv} /> : p.name === "Promotions Hub" ? <PromotionsHubIllustration sv={sv} /> : <PasskeyIllustration sv={sv} />;
+  return <div className="rounded-2xl overflow-hidden border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">{el}</div>;
 }
 
 export function CventPageContent() {
@@ -45,8 +135,6 @@ export function CventPageContent() {
   const l = sv ? "sv" : "en";
   const tx = (x: L) => x[l];
 
-  const [city, setCity] = useState<CityId>("other");
-  const [openProduct, setOpenProduct] = useState<string | null>(null);
 
   return (
     <main className="relative w-full pt-32 md:pt-44 overflow-hidden">
@@ -154,6 +242,7 @@ export function CventPageContent() {
             </div>
           ))}
         </motion.div>
+        <p className="mt-3 text-[12px] text-[var(--text-muted)]">{sv ? "* Top Responder-märkningen garanteras när ni följer vår guide. Når ni den inte ändå fortsätter vi jobba med er tills ni gör det." : "* The Top Responder badge is guaranteed when you follow our guide. If you still don't reach it, we keep working with you until you do."}</p>
       </section>
 
       {/* ══════════════════════════════ PRODUCTS ═════════════════════════ */}
@@ -161,84 +250,75 @@ export function CventPageContent() {
         <motion.div {...fadeUp}>
           <Label left={sv ? "VÅRT URVAL" : "OUR SELECTION"} right={sv ? "12 PRODUKTER" : "12 PRODUCTS"} />
           <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-[var(--text-primary)] max-w-4xl">
-            {sv ? "Nästan 100 produkter. Vi har valt de som gör mest skillnad." : "Almost 100 products. We picked the ones that make the biggest difference."}
+            {sv ? "Cvent har nästan 100 produkter. Vi har valt ut de tolv som gör mest skillnad." : "Cvent has almost 100 products. We picked the twelve that make the biggest difference."}
           </h2>
           <p className="mt-6 text-[var(--text-secondary)] text-lg leading-relaxed max-w-3xl">
             {sv
-              ? "Följ ett utländskt bolag som planerar en konferens i ert land – från att planeraren söker lokal tills gästerna checkar in. Klicka på en produkt för exempel, siffror och vilka paket den ingår i."
-              : "Follow a foreign company planning a conference in your country – from the planner's first search until the guests check in. Click a product for the example, the numbers and which packages include it."}
+              ? "Ni ska inte behöva vara Cvent-experter. Därför förklarar vi varje produkt enkelt: vad den gör, ett exempel från verkligheten, en siffra och vilka paket den ingår i. Följ ett utländskt bolag som planerar en konferens i ert land – från att planeraren söker lokal tills gästerna checkar in."
+              : "You shouldn't have to be a Cvent expert. So we explain each product simply: what it does, a real-world example, a number, and which packages include it. Follow a foreign company planning a conference in your country – from the planner's first search until the guests check in."}
           </p>
         </motion.div>
 
-        <div className="mt-12 grid md:grid-cols-2 gap-3">
-          {PRODUCTS.map((p, i) => {
-            const open = openProduct === p.num;
-            return (
-              <motion.div
-                key={p.num}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-40px" }}
-                transition={{ duration: 0.6, ease: EASE, delay: (i % 2) * 0.05 }}
-                className={`rounded-2xl border bg-[var(--bg-card)] transition-colors ${open ? "border-[var(--text-muted)]" : "border-[var(--border-default)] hover:border-[var(--text-muted)]"}`}
-              >
-                <button onClick={() => setOpenProduct(open ? null : p.num)} className="w-full text-left p-6 md:p-7">
-                  <div className="flex items-start justify-between gap-4">
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-dim)]">{sv ? "PRODUKT" : "PRODUCT"} {p.num} / 12</span>
-                        {p.group !== "standalone" && (
-                          <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-purple/10 text-purple">{tx(GROUP_LABEL[p.group])}</span>
-                        )}
-                      </div>
-                      <h3 className="font-display text-xl md:text-2xl font-medium tracking-tight text-[var(--text-primary)]">
-                        {!sv && p.nameEn ? p.nameEn : p.name}. <span className="text-purple">{tx(p.tagline)}</span>
-                      </h3>
-                      <p className="mt-2 text-[var(--text-secondary)] text-[15px] leading-relaxed">{tx(p.description)}</p>
-                    </div>
-                    <ChevronDown className={`w-5 h-5 shrink-0 mt-1 text-[var(--text-dim)] transition-transform ${open ? "rotate-180" : ""}`} />
-                  </div>
-                </button>
-                <AnimatePresence initial={false}>
-                  {open && (
-                    <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.35, ease: EASE }} className="overflow-hidden">
-                      <div className="px-6 md:px-7 pb-7 space-y-5">
-                        <div className="rounded-xl p-5 bg-tiffany/[0.08] border border-tiffany/20">
-                          <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-tiffany-dark mb-2">{sv ? "Exempel" : "Example"}</div>
-                          <p className="text-[15px] leading-relaxed text-[var(--text-primary)]">{tx(p.example)}</p>
-                        </div>
-                        <ul className="space-y-2">
-                          {p.bullets.map((b) => (
-                            <li key={b.sv} className="flex gap-2.5 text-[15px] text-[var(--text-secondary)]">
-                              <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: CVENT_GREEN }} /> {tx(b)}
-                            </li>
-                          ))}
-                        </ul>
-                        {p.stat && (
-                          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-2 border-t border-[var(--border-subtle)]">
-                            <span className="font-display text-3xl font-medium tracking-tight text-[var(--text-primary)]">{p.stat.value}</span>
-                            <span className="text-sm text-[var(--text-secondary)] max-w-md">{tx(p.stat.label)}</span>
-                          </div>
-                        )}
-                        {p.bestFor && (
-                          <div className="text-sm">
-                            <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-dim)] mr-2">{sv ? "Bäst för" : "Best for"}</span>
-                            <span className="font-medium text-[var(--text-primary)]">{tx(p.bestFor.title)}</span>
-                            <span className="text-[var(--text-secondary)]"> — {tx(p.bestFor.text)}</span>
-                          </div>
-                        )}
-                        <div className="text-sm">
-                          <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-dim)] mr-2">{sv ? "Ingår i" : "Included in"}</span>
-                          <span className="text-[var(--text-primary)]">{tx(p.includedIn)}</span>
-                        </div>
-                      </div>
-                    </motion.div>
+        <div className="mt-16 space-y-6 md:space-y-8">
+          {PRODUCTS.map((p, i) => (
+            <motion.article
+              key={p.num}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: "-60px" }}
+              transition={{ duration: 0.7, ease: EASE }}
+              className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-default)] p-6 md:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center"
+            >
+              <div className={i % 2 === 1 ? "md:order-2" : ""}>
+                <ProductVisual p={p} sv={sv} />
+              </div>
+              <div className={i % 2 === 1 ? "md:order-1" : ""}>
+                <div className="flex flex-wrap items-center gap-3 mb-4">
+                  <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-dim)]">{sv ? "PRODUKT" : "PRODUCT"} {p.num} / 12</span>
+                  {p.group !== "standalone" && (
+                    <span className="font-mono text-[9px] uppercase tracking-[0.1em] px-2 py-0.5 rounded-full bg-purple/10 text-purple">{tx(GROUP_LABEL[p.group])}</span>
                   )}
-                </AnimatePresence>
-              </motion.div>
-            );
-          })}
+                </div>
+                <h3 className="font-display text-2xl md:text-3xl font-medium tracking-tight text-[var(--text-primary)] leading-tight">
+                  {!sv && p.nameEn ? p.nameEn : p.name}. <span className="text-purple">{tx(p.tagline)}</span>
+                </h3>
+                <p className="mt-3 text-[var(--text-secondary)] text-[16px] leading-relaxed">{tx(p.description)}</p>
+
+                <div className="mt-5 rounded-xl p-5 bg-tiffany/[0.08] border border-tiffany/20">
+                  <div className="font-mono text-[10px] uppercase tracking-[0.12em] text-tiffany-dark mb-2">{sv ? "Så funkar det – ett exempel" : "How it works – an example"}</div>
+                  <p className="text-[15px] leading-relaxed text-[var(--text-primary)]">{tx(p.example)}</p>
+                </div>
+
+                <ul className="mt-5 space-y-2">
+                  {p.bullets.map((b) => (
+                    <li key={b.sv} className="flex gap-2.5 text-[15px] text-[var(--text-secondary)]">
+                      <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: CVENT_GREEN }} /> {tx(b)}
+                    </li>
+                  ))}
+                </ul>
+
+                {p.stat && (
+                  <div className="mt-5 flex flex-wrap items-baseline gap-x-4 gap-y-1 pt-4 border-t border-[var(--border-subtle)]">
+                    <span className="font-display text-3xl font-medium tracking-tight text-[var(--text-primary)]">{p.stat.value}</span>
+                    <span className="text-sm text-[var(--text-secondary)] max-w-md">{tx(p.stat.label)}</span>
+                  </div>
+                )}
+                {p.bestFor && (
+                  <div className="mt-3 text-sm">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-dim)] mr-2">{sv ? "Bäst för" : "Best for"}</span>
+                    <span className="font-medium text-[var(--text-primary)]">{tx(p.bestFor.title)}</span>
+                    <span className="text-[var(--text-secondary)]"> — {tx(p.bestFor.text)}</span>
+                  </div>
+                )}
+                <div className="mt-3 text-sm">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-[var(--text-dim)] mr-2">{sv ? "Ingår i" : "Included in"}</span>
+                  <span className="text-[var(--text-primary)]">{tx(p.includedIn)}</span>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
+        <p className="mt-4 text-[12px] text-[var(--text-muted)]">{sv ? "Skärmbilder: Cvent. RFP Showcase, Promotions Hub och Passkey visas som illustrationer." : "Screenshots: Cvent. RFP Showcase, Promotions Hub and Passkey are shown as illustrations."}</p>
 
         {/* CventIQ + Top Responder */}
         <motion.div {...fadeUp} className="mt-12 grid md:grid-cols-2 gap-3">
@@ -275,25 +355,16 @@ export function CventPageContent() {
           <motion.div {...fadeUp}>
             <div className="flex justify-between items-center mb-8">
               <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "VÅRA PAKET" : "OUR PACKAGES"}</span>
-              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "KR PER ÅR · EXKL. MOMS" : "SEK PER YEAR · EXCL. VAT"}</span>
+              <span className="font-mono text-[10px] uppercase tracking-[0.15em] text-white/40">{sv ? "VÄLJ HUR MYCKET AV OSS NI VILL HA" : "CHOOSE HOW MUCH OF US YOU WANT"}</span>
             </div>
             <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white max-w-4xl">
               {sv ? "Fyra paket. Cvent-produkterna till listpris – och oss på köpet." : "Four packages. Cvent products at list price – and us included."}
             </h2>
             <p className="mt-6 text-white/60 text-lg leading-relaxed max-w-3xl">
               {sv
-                ? "Priset följer er ort, eftersom Cvents listpriser gör det. Allt annat – mötena vi bokar, garantierna, supporten – är detsamma oavsett var ni ligger."
-                : "The price follows your city, because Cvent's list prices do. Everything else – the meetings we book, the guarantees, the support – is the same wherever you are."}
+                ? "Cvent-produkterna i paketen kostar listpris – samma som hos Cvent. Vår del av paketet, med bokade möten, garantier och support, prissätter vi efter er anläggning och ort. Prata med oss så får ni ett exakt pris."
+                : "The Cvent products in the packages cost list price – the same as at Cvent. Our part of the package, with booked meetings, guarantees and support, is priced for your venue and city. Talk to us for an exact quote."}
             </p>
-
-            {/* City toggle */}
-            <div className="mt-8 inline-flex p-1 rounded-full bg-white/[0.06] border border-white/[0.08]">
-              {CITIES.map((c) => (
-                <button key={c.id} onClick={() => setCity(c.id)} className={`px-4 py-2 rounded-full text-[12px] font-medium transition-all ${city === c.id ? "bg-white text-[#111]" : "text-white/60 hover:text-white"}`}>
-                  {tx(c.label)}
-                </button>
-              ))}
-            </div>
           </motion.div>
 
           <div className="mt-10 grid md:grid-cols-2 xl:grid-cols-4 gap-3">
@@ -316,15 +387,6 @@ export function CventPageContent() {
                   <span className="font-mono text-[10px] tracking-[0.1em] text-white/40">{pk.diamonds} {pk.diamonds === 1 ? "DIAMOND" : "DIAMONDS"}</span>
                 </div>
                 <p className="mt-1 text-sm text-white/50">{tx(pk.tagline)}</p>
-                <div className="mt-6">
-                  <AnimatePresence mode="wait">
-                    <motion.div key={city} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.25 }} className="font-display text-3xl md:text-[2rem] font-medium tracking-tight text-white">
-                      {fmt(pk.price[city])} <span className="text-base text-white/40 font-normal">kr</span>
-                    </motion.div>
-                  </AnimatePresence>
-                  <div className="text-[11px] text-white/40 mt-1">{sv ? "per år, exkl. moms" : "per year, excl. VAT"}</div>
-                </div>
-
                 <div className="mt-6 pt-5 border-t border-white/[0.08]">
                   <div className="font-mono text-[9px] uppercase tracking-[0.12em] mb-3" style={{ color: CVENT_GREEN }}>{sv ? "Från Cvent · listpris" : "From Cvent · list price"}</div>
                   <ul className="space-y-2">
@@ -415,8 +477,8 @@ export function CventPageContent() {
               icon: Target, v: "3x",
               t: sv ? "Förfrågningar värda 3x paketpriset" : "RFPs worth 3x the package price",
               d: sv
-                ? "Mäts som värdet av förfrågningar via Cvent och från våra egna kampanjer, under 12 månader från startdatum. Når vi inte dit får ni mellanskillnaden av er investering som kredit på våra tjänster. Exempel: Minimum på övriga orter, 150 000 kr, ger minst 450 000 kr."
-                : "Measured as the value of RFPs via Cvent and from our own campaigns, over 12 months from the start date. If we fall short, you receive the difference as credit on our services. Example: Minimum in other cities, SEK 150,000, yields at least SEK 450,000.",
+                ? "Mäts som värdet av förfrågningar via Cvent och från våra egna kampanjer, under 12 månader från startdatum. Når vi inte dit får ni mellanskillnaden av er investering som kredit på våra tjänster."
+                : "Measured as the value of RFPs via Cvent and from our own campaigns, over 12 months from the start date. If we fall short, you receive the difference as credit on our services.",
             },
             {
               icon: Clock, v: sv ? "1/mån" : "1/mo",
@@ -491,7 +553,7 @@ export function CventPageContent() {
       {/* ══════════════════════════════ ADD-ONS ══════════════════════════ */}
       <section className="max-w-[1200px] mx-auto px-6 md:px-10 mb-24 md:mb-36">
         <motion.div {...fadeUp}>
-          <Label left={sv ? "TILLÄGG" : "ADD-ONS"} right={sv ? "BYGG PÅ NÄR NI VILL · KR PER ÅR EXKL. MOMS" : "ADD WHEN YOU WANT · SEK PER YEAR EXCL. VAT"} />
+          <Label left={sv ? "TILLÄGG" : "ADD-ONS"} right={sv ? "BYGG PÅ NÄR NI VILL" : "ADD WHEN YOU WANT"} />
           <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-[var(--text-primary)] max-w-4xl">
             {sv ? "Behöver ni mer? Lägg till styckvis." : "Need more? Add it piece by piece."}
           </h2>
@@ -506,14 +568,13 @@ export function CventPageContent() {
               {grp.rows.map((r) => (
                 <div key={r.label.sv} className="flex justify-between gap-6 px-6 py-4 border-b border-[var(--border-subtle)] last:border-b-0 text-[15px]">
                   <span className="text-[var(--text-primary)]">{tx(r.label)}</span>
-                  <span className="text-[var(--text-secondary)] whitespace-nowrap">{tx(r.price)}</span>
                 </div>
               ))}
             </motion.div>
           ))}
         </div>
         <p className="mt-4 text-[12px] text-[var(--text-muted)]">
-          {sv ? "Större anläggningar, fler 3D-lokaler och displayannonser offereras separat." : "Larger venues, additional 3D rooms and display ads are quoted separately."}
+          {sv ? "Cvent-tillägg till Cvents listpris. Större anläggningar, fler 3D-lokaler och displayannonser offereras separat." : "Cvent add-ons at Cvent's list price. Larger venues, additional 3D rooms and display ads are quoted separately."}
         </p>
       </section>
 

@@ -14,6 +14,8 @@ export interface CventProduct {
   name: string;
   /** English product name when it differs from the Swedish one */
   nameEn?: string;
+  /** Screenshot in /public/Images/cvent; products without one get an illustration */
+  image?: string;
   tagline: L;
   description: L;
   example: L;
@@ -35,6 +37,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "01",
     group: "standalone",
     name: "Diamond Listing",
+    image: "/Images/cvent/diamond-listing.webp",
     tagline: { sv: "Att synas först.", en: "Be seen first." },
     description: {
       sv: "En högre plats när eventplanerare söker lokal på Cvent, ungefär som att ligga överst på Google.",
@@ -56,6 +59,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "02",
     group: "multiplier",
     name: "Diamond Plus",
+    image: "/Images/cvent/diamond-plus.webp",
     tagline: { sv: "Att sticka ut i sökningen.", en: "Stand out in the results." },
     description: {
       sv: "En annons mitt i sökresultatet som lyfter fram en nyhet, till exempel en renovering eller nya lokaler.",
@@ -77,6 +81,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "03",
     group: "multiplier",
     name: "Suggested Ads",
+    image: "/Images/cvent/suggested-ads.webp",
     tagline: { sv: "Att synas hos konkurrenten.", en: "Be seen on your competitor's page." },
     description: {
       sv: "Cvent föreslår er för planerare som tittar på liknande anläggningar.",
@@ -143,6 +148,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "06",
     group: "standalone",
     name: "Retargeting & Display",
+    image: "/Images/cvent/retargeting.webp",
     tagline: { sv: "Att följa med planeraren.", en: "Follow the planner." },
     description: {
       sv: "Annonser som når planerare som besökt Cvent, även efter att de lämnat plattformen.",
@@ -164,6 +170,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "07",
     group: "visualization",
     name: "3D-visning",
+    image: "/Images/cvent/3d.webp",
     nameEn: "3D Tour",
     tagline: { sv: "Att visa lokalen utan resa.", en: "Show the venue without the trip." },
     description: {
@@ -186,6 +193,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "08",
     group: "visualization",
     name: "Interaktiva planlösningar",
+    image: "/Images/cvent/floor-plans.webp",
     nameEn: "Interactive Floor Plans",
     tagline: { sv: "Planeraren ritar själv.", en: "The planner draws it herself." },
     description: {
@@ -208,6 +216,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "09",
     group: "intel",
     name: "Planner Navigator",
+    image: "/Images/cvent/planner-navigator.webp",
     tagline: { sv: "Att hitta planerarna själva.", en: "Find the planners yourself." },
     description: {
       sv: "En lista över eventplanerarna på Cvent: vilka de är, vad de bokar och var.",
@@ -229,6 +238,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "10",
     group: "intel",
     name: "Response Assistant",
+    image: "/Images/cvent/response-assistant.webp",
     tagline: { sv: "Att svara först.", en: "Respond first." },
     description: {
       sv: "AI som hjälper er svara på förfrågningar på minuter i stället för timmar.",
@@ -249,6 +259,7 @@ export const PRODUCTS: CventProduct[] = [
     num: "11",
     group: "intel",
     name: "Business Intelligence",
+    image: "/Images/cvent/business-intelligence.webp",
     tagline: { sv: "Att se var ni står.", en: "See where you stand." },
     description: {
       sv: "Cvents analysverktyg som jämför er med konkurrenterna och visar vad som händer med era förfrågningar.",
@@ -403,7 +414,7 @@ export const PACKAGES: CventPackage[] = [
 export const COMPARE_CVENT: { label: L; direct: L; pkg: L }[] = [
   { label: { sv: "Diamonds, 3D, annonser och övriga marknadsföringsprodukter", en: "Diamonds, 3D, ads and all other marketing products" }, direct: { sv: "Listpris", en: "List price" }, pkg: { sv: "Samma listpris", en: "Same list price" } },
   { label: { sv: "Egen Customer Success Manager hos Cvent", en: "Dedicated Customer Success Manager at Cvent" }, direct: { sv: "Ingår", en: "Included" }, pkg: { sv: "Ingår", en: "Included" } },
-  { label: { sv: "Top Responder-märkningen på Cvent", en: "Top Responder badge on Cvent" }, direct: { sv: "Går att nå", en: "Achievable" }, pkg: { sv: "Går att nå", en: "Achievable" } },
+  { label: { sv: "Top Responder-märkningen på Cvent", en: "Top Responder badge on Cvent" }, direct: { sv: "Går att nå", en: "Achievable" }, pkg: { sv: "Garanteras*", en: "Guaranteed*" } },
 ];
 
 export const COMPARE_ONLY_US: { label: L; pkg: L }[] = [
