@@ -34,99 +34,13 @@ function Label({ left, right }: { left: string; right?: string }) {
   );
 }
 
-/* ── Simple UI illustrations for products without a Cvent screenshot ── */
-function Frame({ children, label }: { children: React.ReactNode; label: string }) {
+function ProductVisual({ p }: { p: CventProduct }) {
+  if (!p.image) return null;
   return (
-    <svg viewBox="0 0 640 400" className="w-full h-auto" role="img" aria-label={label}>
-      <rect width="640" height="400" rx="18" fill="#F7F7F8" />
-      <rect x="0" y="0" width="640" height="34" rx="18" fill="#ECECEE" />
-      <rect x="0" y="17" width="640" height="17" fill="#ECECEE" />
-      <circle cx="22" cy="17" r="5" fill="#D5D5D9" /><circle cx="40" cy="17" r="5" fill="#D5D5D9" /><circle cx="58" cy="17" r="5" fill="#D5D5D9" />
-      {children}
-    </svg>
+    <div className="relative rounded-2xl overflow-hidden bg-[#E7E9DC] border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">
+      <Image src={p.image} alt={p.name} width={1400} height={1130} quality={90} className="w-full h-auto object-contain" sizes="(min-width: 768px) 600px, 100vw" />
+    </div>
   );
-}
-
-function RfpShowcaseIllustration({ sv }: { sv: boolean }) {
-  const rows = sv
-    ? [["Konferens · 120 pers · 2 dagar", "Skickad till 3 hotell", "Lägg bud"], ["Kickoff · 60 pers · 1 dag", "Skickad till 4 hotell", "Lägg bud"], ["Styrelsemöte · 18 pers", "Skickad till 2 hotell", "Lägg bud"]]
-    : [["Conference · 120 ppl · 2 days", "Sent to 3 hotels", "Bid"], ["Kick-off · 60 ppl · 1 day", "Sent to 4 hotels", "Bid"], ["Board meeting · 18 ppl", "Sent to 2 hotels", "Bid"]];
-  return (
-    <Frame label="RFP Showcase">
-      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">{sv ? "FÖRFRÅGNINGAR I ER STAD" : "RFPS IN YOUR CITY"}</text>
-      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Ni fick inte förfrågan – men ni ser den." : "You didn't get the RFP – but you can see it."}</text>
-      {rows.map((r, i) => (
-        <g key={i} transform={`translate(32 ${132 + i * 76})`}>
-          <rect width="576" height="60" rx="10" fill="#fff" stroke="#E5E5EA" />
-          <rect x="16" y="20" width="20" height="20" rx="5" fill="#EEF2FF" /><path d="M21 30l4 4 7-8" stroke="#7851A9" strokeWidth="2.2" fill="none" />
-          <text x="50" y="27" fontSize="14" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{r[0]}</text>
-          <text x="50" y="46" fontSize="12" fontFamily="Inter, sans-serif" fill="#777">{r[1]} · {sv ? "inte till er" : "not to you"}</text>
-          <rect x="476" y="15" width="84" height="30" rx="15" fill="#00EB6A" />
-          <text x="518" y="35" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif" fill="#0a0a0a" textAnchor="middle">{r[2]}</text>
-        </g>
-      ))}
-    </Frame>
-  );
-}
-
-function PromotionsHubIllustration({ sv }: { sv: boolean }) {
-  const cards = sv
-    ? [["Höstkonferens", "Bo 2 nätter, betala 1", "Sep–Nov"], ["Julbord & möte", "Mötesrum ingår", "Dec"], ["Vårkickoff", "15 % på dagkonferens", "Mar–Apr"]]
-    : [["Autumn conference", "Stay 2 nights, pay 1", "Sep–Nov"], ["Christmas & meeting", "Meeting room included", "Dec"], ["Spring kick-off", "15% off day conference", "Mar–Apr"]];
-  return (
-    <Frame label="Promotions Hub">
-      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">PROMOTIONS HUB</text>
-      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Era erbjudanden – samlade på Cvent." : "Your offers – collected on Cvent."}</text>
-      {cards.map((c, i) => (
-        <g key={i} transform={`translate(${32 + i * 194} 130)`}>
-          <rect width="182" height="230" rx="12" fill="#fff" stroke="#E5E5EA" />
-          <rect x="0" y="0" width="182" height="96" rx="12" fill={["#CDEFEA", "#E4DAF3", "#D9F5E5"][i]} />
-          <rect x="0" y="60" width="182" height="36" fill={["#CDEFEA", "#E4DAF3", "#D9F5E5"][i]} />
-          <rect x="14" y="14" width="72" height="22" rx="11" fill="#111" /><text x="50" y="29" fontSize="11" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{c[2]}</text>
-          <text x="14" y="128" fontSize="15" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{c[0]}</text>
-          <text x="14" y="150" fontSize="12" fontFamily="Inter, sans-serif" fill="#777">{c[1]}</text>
-          <rect x="14" y="180" width="110" height="30" rx="15" fill="#7851A9" /><text x="69" y="200" fontSize="12" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{sv ? "Till profilen →" : "To profile →"}</text>
-        </g>
-      ))}
-    </Frame>
-  );
-}
-
-function PasskeyIllustration({ sv }: { sv: boolean }) {
-  return (
-    <Frame label="Passkey">
-      <text x="32" y="74" fontSize="13" fontFamily="JetBrains Mono, monospace" fill="#94A3B8" letterSpacing="2">{sv ? "ER BOKNINGSSIDA · NORDIC SUMMIT 2027" : "YOUR BOOKING PAGE · NORDIC SUMMIT 2027"}</text>
-      <text x="32" y="104" fontSize="22" fontWeight="600" fontFamily="Inter, sans-serif" fill="#111">{sv ? "Deltagarna bokar rummen själva." : "Attendees book their own rooms."}</text>
-      <rect x="32" y="128" width="360" height="232" rx="12" fill="#fff" stroke="#E5E5EA" />
-      {(sv ? ["Standardrum · 2 nätter", "+ Extra natt", "+ Uppgradering till svit", "+ Spa-paket"] : ["Standard room · 2 nights", "+ Extra night", "+ Upgrade to suite", "+ Spa package"]).map((t, i) => (
-        <g key={i} transform={`translate(48 ${150 + i * 44})`}>
-          <rect width="20" height="20" rx="5" fill={i === 0 ? "#111" : "#00EB6A"} /><path d="M5 10l4 4 7-8" stroke="#fff" strokeWidth="2.2" fill="none" />
-          <text x="32" y="15" fontSize="14" fontWeight={i === 0 ? 600 : 400} fontFamily="Inter, sans-serif" fill="#111">{t}</text>
-        </g>
-      ))}
-      <rect x="48" y="320" width="328" height="30" rx="15" fill="#111" /><text x="212" y="340" fontSize="13" fontWeight="600" fontFamily="Inter, sans-serif" fill="#fff" textAnchor="middle">{sv ? "Boka rum" : "Book room"}</text>
-      <rect x="412" y="128" width="196" height="232" rx="12" fill="#0f1a14" />
-      <text x="430" y="160" fontSize="11" fontFamily="JetBrains Mono, monospace" fill="#00EB6A" letterSpacing="2">{sv ? "RUMSLISTA" : "ROOMING LIST"}</text>
-      {[0, 1, 2, 3, 4].map((i) => (
-        <g key={i} transform={`translate(430 ${178 + i * 30})`}>
-          <rect width="160" height="20" rx="6" fill="#1c2a22" /><rect x="8" y="6" width={70 + i * 9} height="8" rx="4" fill="#3b5244" /><rect x="128" y="6" width="24" height="8" rx="4" fill="#00EB6A" />
-        </g>
-      ))}
-      <text x="430" y="345" fontSize="12" fontFamily="Inter, sans-serif" fill="#9fb3a8">{sv ? "Fylls i automatiskt" : "Filled in automatically"}</text>
-    </Frame>
-  );
-}
-
-function ProductVisual({ p, sv }: { p: CventProduct; sv: boolean }) {
-  if (p.image) {
-    return (
-      <div className="relative rounded-2xl overflow-hidden bg-[#0f1218] border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.10)]">
-        <Image src={p.image} alt={p.name} width={1280} height={900} className="w-full h-auto object-contain" sizes="(min-width: 768px) 50vw, 100vw" />
-      </div>
-    );
-  }
-  const el = p.name === "RFP Showcase" ? <RfpShowcaseIllustration sv={sv} /> : p.name === "Promotions Hub" ? <PromotionsHubIllustration sv={sv} /> : <PasskeyIllustration sv={sv} />;
-  return <div className="rounded-2xl overflow-hidden border border-[var(--border-default)] shadow-[0_20px_60px_rgba(0,0,0,0.08)]">{el}</div>;
 }
 
 export function CventPageContent() {
@@ -270,7 +184,7 @@ export function CventPageContent() {
               className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-default)] p-6 md:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-center"
             >
               <div className={i % 2 === 1 ? "md:order-2" : ""}>
-                <ProductVisual p={p} sv={sv} />
+                <ProductVisual p={p} />
               </div>
               <div className={i % 2 === 1 ? "md:order-1" : ""}>
                 <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -318,7 +232,7 @@ export function CventPageContent() {
             </motion.article>
           ))}
         </div>
-        <p className="mt-4 text-[12px] text-[var(--text-muted)]">{sv ? "Skärmbilder: Cvent. RFP Showcase, Promotions Hub och Passkey visas som illustrationer." : "Screenshots: Cvent. RFP Showcase, Promotions Hub and Passkey are shown as illustrations."}</p>
+        <p className="mt-4 text-[12px] text-[var(--text-muted)]">{sv ? "Bilder: Cvent." : "Images: Cvent."}</p>
 
         {/* CventIQ + Top Responder */}
         <motion.div {...fadeUp} className="mt-12 grid md:grid-cols-2 gap-3">
