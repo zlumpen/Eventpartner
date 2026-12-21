@@ -68,8 +68,8 @@ export function CventPageContent() {
           </div>
 
           <h1 className="font-display text-[clamp(2.6rem,6.5vw,5.2rem)] font-medium leading-[0.98] tracking-[-0.02em] text-[var(--text-primary)] max-w-5xl">
-            {sv ? "Alla Cvent-produkter." : "Every Cvent product."}<br />
-            {sv ? "Samma pris som hos Cvent." : "Same price as Cvent."}<br />
+            {sv ? "Cvent-produkter. Alltid" : "Cvent products. Always"}<br />
+            {sv ? "samma pris som hos Cvent." : "the same price as Cvent."}<br />
             <span className="text-purple italic font-light">{sv ? "Plus ett lag som bokar mötena." : "Plus a team that books the meetings."}</span>
           </h1>
 
