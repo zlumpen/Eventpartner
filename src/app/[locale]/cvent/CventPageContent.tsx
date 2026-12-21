@@ -4,14 +4,14 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { useLocale } from "next-intl";
 import {
-  ArrowRight, Check, Sparkles, Mail, Handshake, Wallet, Percent,
+  ArrowRight, Check, Sparkles, Handshake, Wallet, Percent,
   Target, BadgeCheck, Clock, ShieldCheck,
 } from "lucide-react";
 import { openBookingPicker } from "@/components/booking/BookingModal";
 import { DarkZone } from "@/components/ui/DarkZone";
 import {
   PRODUCTS, GROUP_LABEL, PACKAGES, COMPARE_CVENT, COMPARE_ONLY_US,
-  ADDONS_CVENT, ADDONS_EP, TIMELINE, CONTACTS,
+  ADDONS_CVENT, ADDONS_EP, TIMELINE,
   type L, type CventProduct,
 } from "@/data/cventPage";
 
@@ -496,36 +496,20 @@ export function CventPageContent() {
       <section className="max-w-[1200px] mx-auto px-6 md:px-10 pb-24 md:pb-36">
         <motion.div {...fadeUp} className="rounded-3xl p-8 md:p-14 bg-[#0f1a14] text-white border border-white/5 relative overflow-hidden">
           <div className="absolute -top-40 -right-40 w-[480px] h-[480px] rounded-full opacity-20 blur-[120px]" style={{ backgroundColor: CVENT_GREEN }} />
-          <div className="relative grid lg:grid-cols-[1.2fr_1fr] gap-10 lg:gap-16 items-end">
-            <div>
-              <Image src="/Images/logos/cvent-green.png" alt="Cvent" width={96} height={22} className="h-[20px] w-auto mb-8" />
-              <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white">
-                {sv ? "Nästa steg: välj paket, signera, kom igång." : "Next step: pick a package, sign, get started."}
-              </h2>
-              <p className="mt-5 text-white/60 text-lg leading-relaxed max-w-xl">
-                {sv
-                  ? "Berätta vilket paket som passar er, så skickar vi avtalet. Ett avtal, en samlad faktura – och vi bokar in er på Cvents första genomgång direkt."
-                  : "Tell us which package fits, and we'll send the agreement. One contract, one invoice – and we book you into Cvent's first walkthrough right away."}
-              </p>
-              <div className="mt-8 flex flex-wrap gap-3">
-                <button onClick={openBookingPicker} className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0a0a0a] hover:scale-[1.02] transition-transform" style={{ backgroundColor: CVENT_GREEN }}>
-                  {sv ? "Boka ett möte" : "Book a meeting"} <ArrowRight className="w-4 h-4" />
-                </button>
-                <a href="mailto:joakim@eventpartner.io?subject=Cvent-paket" className="inline-flex items-center gap-2 rounded-full border border-white/15 px-6 py-3 text-sm font-medium text-white hover:bg-white/[0.06] transition-colors">
-                  <Mail className="w-4 h-4" /> {sv ? "Mejla oss" : "Email us"}
-                </a>
-              </div>
-            </div>
-            <div className="grid gap-2">
-              {CONTACTS.map((c) => (
-                <a key={c.email} href={`mailto:${c.email}`} className="flex items-center justify-between gap-4 rounded-xl px-5 py-4 bg-white/[0.05] border border-white/[0.08] hover:bg-white/[0.09] transition-colors">
-                  <div>
-                    <div className="text-[15px] font-medium">{c.name}</div>
-                    <div className="text-[12px] text-white/50">{c.role} · {c.email}</div>
-                  </div>
-                  <ArrowRight className="w-4 h-4 text-white/40" />
-                </a>
-              ))}
+          <div className="relative max-w-2xl">
+            <Image src="/Images/logos/cvent-green.png" alt="Cvent" width={96} height={22} className="h-[20px] w-auto mb-8" />
+            <h2 className="font-display text-[clamp(1.8rem,3.6vw,3rem)] font-medium tracking-tight leading-[1.05] text-white">
+              {sv ? "Nästa steg: välj paket, signera, kom igång." : "Next step: pick a package, sign, get started."}
+            </h2>
+            <p className="mt-5 text-white/60 text-lg leading-relaxed">
+              {sv
+                ? "Berätta vilket paket som passar er, så skickar vi avtalet. Ett avtal, en samlad faktura – och vi bokar in er på Cvents första genomgång direkt."
+                : "Tell us which package fits, and we'll send the agreement. One contract, one invoice – and we book you into Cvent's first walkthrough right away."}
+            </p>
+            <div className="mt-8">
+              <button onClick={openBookingPicker} className="inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold text-[#0a0a0a] hover:scale-[1.02] transition-transform" style={{ backgroundColor: CVENT_GREEN }}>
+                {sv ? "Boka ett möte" : "Book a meeting"} <ArrowRight className="w-4 h-4" />
+              </button>
             </div>
           </div>
         </motion.div>
