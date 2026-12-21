@@ -59,9 +59,9 @@ function VideoPlayer({ id, title }: { id: string; title: string }) {
               <Play className="w-6 h-6 text-[#0a0a0a] ml-1" fill="currentColor" />
             </span>
           </div>
-          <div className="absolute left-4 right-4 bottom-4 flex items-end justify-between gap-3">
-            <span className="text-white text-sm font-medium leading-snug drop-shadow">{title}</span>
-            <span className="font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 whitespace-nowrap">Cvent · YouTube</span>
+          <div className="absolute left-3 right-3 md:left-4 md:right-4 bottom-3 md:bottom-4 flex items-end justify-between gap-3">
+            <span className="text-white text-[13px] md:text-sm font-medium leading-snug drop-shadow truncate">{title}</span>
+            <span className="hidden md:inline font-mono text-[9px] uppercase tracking-[0.12em] text-white/60 whitespace-nowrap">Cvent · YouTube</span>
           </div>
         </button>
       )}
@@ -241,10 +241,10 @@ export function CventPageContent() {
               transition={{ duration: 0.7, ease: EASE }}
               className="rounded-3xl bg-[var(--bg-card)] border border-[var(--border-default)] p-6 md:p-10 grid md:grid-cols-2 gap-8 md:gap-12 items-start"
             >
-              <div className={i % 2 === 1 ? "md:order-2" : ""}>
+              <div className={`order-2 ${i % 2 === 1 ? "md:order-2" : "md:order-1"}`}>
                 <ProductVisual p={p} tx={tx} />
               </div>
-              <div className={i % 2 === 1 ? "md:order-1" : ""}>
+              <div className={`order-1 ${i % 2 === 1 ? "md:order-1" : "md:order-2"}`}>
                 <div className="flex flex-wrap items-center gap-3 mb-4">
                   <span className="font-mono text-[10px] tracking-[0.12em] text-[var(--text-dim)]">{sv ? "PRODUKT" : "PRODUCT"} {p.num} / 12</span>
                   {p.group !== "standalone" && (
