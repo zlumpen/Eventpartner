@@ -5,13 +5,14 @@ import { GUIDES } from "@/data/guides";
 import { GUIDE_SLUGS } from "@/data/countryGuides";
 
 const BASE = "https://eventpartner.io";
-const SITE_CONTENT_UPDATED = "2026-12-19";
+const SITE_CONTENT_UPDATED = "2026-12-21";
 const LOCALES = ["en", "sv"] as const;
 
 const STATIC_PATHS = [
   "",
   "/shop",
   "/vip",
+  "/cvent",
   "/customize",
   "/faq",
   "/about",
